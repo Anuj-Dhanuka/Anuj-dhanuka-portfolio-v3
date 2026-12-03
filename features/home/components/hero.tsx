@@ -405,7 +405,7 @@ export function Hero() {
                   <div className="relative z-20 h-[228px] w-[228px] overflow-hidden rounded-full border-[3px] border-purple-300/30 shadow-2xl shadow-purple-950/40 sm:h-[278px] sm:w-[278px] md:h-[318px] md:w-[318px]">
                     <Image
                       src="/anuj-profile-400.jpg"
-                      alt="Anuj Dhanuka — Software Engineer and Frontend Developer based in Vizianagaram, India"
+                      alt="Anuj Dhanuka — Software Engineer and Frontend Developer based in Visakhapatnam, Andhra Pradesh, India"
                       fill
                       className="object-cover"
                       priority

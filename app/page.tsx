@@ -34,6 +34,9 @@ const FeaturedProductWork = dynamic(() =>
     default: m.FeaturedProductWork,
   })),
 )
+const Recommendation = dynamic(() =>
+  import("@/features/portfolio/components/recommendation").then((m) => ({ default: m.Recommendation })),
+)
 const Skills = dynamic(() =>
   import("@/features/skills/components/skills-overview").then((m) => ({ default: m.SkillsOverview })),
 )
@@ -95,6 +98,9 @@ export default function Home() {
         </SectionWrapper>
         <SectionWrapper>
           <FeaturedProductWork />
+        </SectionWrapper>
+        <SectionWrapper>
+          <Recommendation />
         </SectionWrapper>
         <SectionWrapper>
           <Skills />

@@ -16,7 +16,7 @@ export function QuizWarProjectHero({ project }: { project: CaseStudyProject }) {
   return (
     <header
       data-page-hero
-      className="relative isolate overflow-hidden pb-14 pt-20 text-white md:pb-16 md:pt-24 lg:flex lg:min-h-[640px] lg:items-center lg:pb-12 lg:pt-32 xl:min-h-[680px]"
+      className="relative isolate overflow-hidden pb-14 pt-22 text-white md:pb-16 md:pt-28 lg:flex lg:min-h-[640px] lg:items-center lg:pb-12 lg:pt-32 xl:min-h-[680px]"
     >
       <HeroBackground />
       <div

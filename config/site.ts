@@ -14,7 +14,7 @@ export const site = {
   whatsappHref: "https://wa.me/918978264705",
   // Current resume PDF (served from /public). Rename the file and update here when it changes.
   resumeHref: "/ANUJ_DHANUKA_RESUME.pdf",
-  location: "Vizianagaram, Andhra Pradesh, India",
+  location: "Visakhapatnam, Andhra Pradesh, India",
   // Shown on the homepage hero, Contact page and default closing CTA; ChefKart role ended 31 October 2026.
   availability: "Available to join immediately",
   openTo: "Open to roles across India",

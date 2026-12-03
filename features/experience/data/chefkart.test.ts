@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import * as chefkart from "@/features/experience/data/chefkart"
+import { readEnquiryParams } from "@/features/contact/enquiry"
 import { experienceRoles } from "@/features/experience/data/experience"
 
 const serialized = JSON.stringify(chefkart)
@@ -34,5 +35,10 @@ describe("ChefKart experience page content", () => {
   it("links the ChefKart role card to the case study", () => {
     const role = experienceRoles.find((item) => item.id === "chefkart")
     expect(role?.cta).toMatchObject({ href: chefkart.chefkartPage.path, external: false })
+  })
+
+  it("sends the full-time links to the Contact form with this page as the entry source", () => {
+    const params = new URL(chefkart.chefkartFullTimeHref, "https://anujdhanuka.com").searchParams
+    expect(readEnquiryParams(params)).toEqual({ enquiryType: "full-time", source: "chefkart" })
   })
 })

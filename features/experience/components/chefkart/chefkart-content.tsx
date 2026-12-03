@@ -6,6 +6,7 @@ import { ChefkartBring } from "@/features/experience/components/chefkart/chefkar
 import { ChefkartBreadth } from "@/features/experience/components/chefkart/chefkart-breadth"
 import { CaseStudy } from "@/features/experience/components/chefkart/chefkart-case-study"
 import { ChefkartContribution } from "@/features/experience/components/chefkart/chefkart-contribution"
+import { ChefkartCaseStudyLinks } from "@/features/experience/components/chefkart/chefkart-links"
 import { ChefkartPrinciples } from "@/features/experience/components/chefkart/chefkart-principles"
 import { ChefkartRole } from "@/features/experience/components/chefkart/chefkart-role"
 import {
@@ -13,6 +14,7 @@ import {
   ChefkartProducts,
   ChefkartStory,
 } from "@/features/experience/components/chefkart/chefkart-story"
+import { Recommendation } from "@/features/portfolio/components/recommendation"
 import {
   chefkartCaseStudies,
   chefkartFaq,
@@ -48,8 +50,16 @@ export function ChefkartContent() {
 
       <ChefkartRole />
 
+      {/* The CTO's "ownership and accountability" answers My role's claim, then leads into the evidence. */}
+      <Recommendation placement="chefkart" />
+
       {chefkartCaseStudies.map((study, index) => (
-        <CaseStudy key={study.id} study={study} index={index} />
+        <CaseStudy
+          key={study.id}
+          study={study}
+          index={index}
+          footer={index === chefkartCaseStudies.length - 1 ? <ChefkartCaseStudyLinks /> : undefined}
+        />
       ))}
 
       <ChefkartBreadth />

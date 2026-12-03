@@ -23,14 +23,14 @@ export function RamaProjectHero({ project }: { project: CaseStudyProject }) {
   return (
     <header
       data-page-hero
-      className="relative isolate overflow-hidden pb-12 pt-24 text-white md:pb-16 md:pt-32"
+      className="relative isolate overflow-hidden pb-14 pt-22 text-white md:pb-16 md:pt-28 lg:pt-32"
     >
       <HeroBackground />
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <HeroBreadcrumb current={project.title} parents={[{ label: "Projects", href: "/projects" }]} />
 
         {/* Top-aligned so the eyebrow always sits directly under the breadcrumb, whatever the screenshot height. */}
-        <div className="mt-8 grid items-center gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
           <div className="order-2 min-w-0 lg:order-1">
             <p className="type-badge inline-flex items-center gap-2 rounded-full border border-brand-400/25 bg-brand-950/60 px-3 py-1 font-medium text-brand-200">
               <GraduationCap className="h-4 w-4" aria-hidden="true" />

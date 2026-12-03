@@ -22,6 +22,7 @@ import {
 } from "@/features/hire/data/hire"
 import { HireHero } from "@/features/hire-pages/components/hire-hero"
 import { HirePageClosing } from "@/features/hire-pages/components/hire-page-closing"
+import { Recommendation } from "@/features/portfolio/components/recommendation"
 import { Approach, WorkWithMe } from "@/features/hire-pages/components/hire-page-sections"
 import { MoreProjects } from "@/features/projects/components/more-projects"
 import { hirePageJsonLd, hirePageMetadata, serializeJsonLd } from "@/features/hire-pages/seo"
@@ -62,6 +63,8 @@ export default function HirePage() {
           linkCta="view_shopify_work"
           scrollMarginClass="scroll-mt-24"
         />
+        {/* The team recommendation follows the evidence, as on the specialist hire pages. */}
+        <Recommendation placement="hire" />
         <WorkWithMe engagement={engagement} />
         <Approach approach={approach} freelanceContactHref={freelanceContactHref} />
         <HirePageClosing
