@@ -13,7 +13,7 @@ export function ProjectsHero() {
     <section
       data-page-hero
       aria-labelledby="projects-hero-heading"
-      className="relative overflow-hidden pb-12 pt-20 text-white md:pb-14 md:pt-24 lg:flex lg:min-h-[75svh] lg:items-center lg:pb-12 lg:pt-32"
+      className="relative overflow-hidden pb-14 pt-22 text-white md:pb-16 md:pt-28 lg:flex lg:min-h-[75svh] lg:items-center lg:pb-12 lg:pt-32"
     >
       <HeroBackground />
       <div className="container relative z-10 mx-auto w-full px-4 sm:px-6 lg:px-8">
@@ -21,20 +21,20 @@ export function ProjectsHero() {
           <div className="min-w-0 text-left">
             <HeroBreadcrumb current="Projects" />
 
-            <div className="space-y-5">
+            <div>
               <p className="type-badge inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-950/70 px-3 py-1 font-medium text-brand-200 backdrop-blur-sm">
                 <span className="h-2 w-2 rounded-full bg-brand-300" aria-hidden="true" />
                 Projects overview
               </p>
-              <h1 id="projects-hero-heading" className="type-hero max-w-2xl text-white">
+              <h1 id="projects-hero-heading" className="type-hero mt-5 max-w-2xl text-white">
                 Web and mobile projects, <span className="hero-gradient-text">built with purpose.</span>
               </h1>
-              <p className="type-lead max-w-2xl copy-inverse-body">
+              <p className="type-lead mt-6 max-w-2xl copy-inverse-body">
                 I’m Anuj Dhanuka, a software engineer and frontend developer building responsive web and
                 mobile experiences with React, React Native and WordPress. Explore selected work, the
                 technology behind it and my contribution to each project.
               </p>
-              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <LinkButton
                   href="#selected-work"
                   className="min-h-12 w-full px-6 py-3 text-base sm:w-auto"
@@ -51,7 +51,7 @@ export function ProjectsHero() {
                   Let’s work together
                 </LinkButton>
               </div>
-              <p className="type-small hidden text-brand-200 sm:block">
+              <p className="type-small mt-6 hidden text-brand-200 sm:block">
                 {projects.length} selected projects{" "}
                 <span className="px-2" aria-hidden="true">
                   ·

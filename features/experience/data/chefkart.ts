@@ -4,10 +4,13 @@
 // (git attribution on the development branch differs because of how it was merged).
 // Contribution figures are owner-confirmed.
 
+import { contactHref } from "@/features/contact/enquiry"
+
 export const chefkartPage = {
   path: "/experience/chefkart",
   published: "2026-11-03",
-  lastModified: "2026-11-10",
+  // 3 December 2026: the Visakhapatnam location in the FAQ and the team recommendation after "My role".
+  lastModified: "2026-12-03",
   // Under ~60 characters with the stack recruiters search for; descriptions stay under ~160.
   title: "ChefKart Case Study: React Native & Next.js | Anuj Dhanuka",
   description:
@@ -810,6 +813,20 @@ export const chefkartFaq = [
   {
     question: "Are you open to new opportunities?",
     answer:
-      "Yes. My last day at ChefKart was 31 October 2026. I’m based in Vizianagaram, Andhra Pradesh, can join immediately, and I’m open to frontend and React Native opportunities across India where I can own a product journey from start to finish.",
+      "Yes. My last day at ChefKart was 31 October 2026. I’m based in Visakhapatnam, Andhra Pradesh, India, can join immediately, and I’m open to frontend and React Native opportunities across India where I can own a product journey from start to finish.",
   },
 ]
+
+// Link plan (owner-approved 3 December 2026; research in reports/ChefKart case study link strategy.md).
+// Full-time enquiry carrying this page as its entry source (after the case studies and the closing button).
+export const chefkartFullTimeHref = contactHref("full-time", "chefkart")
+
+// One line link at the end of "My role", where a recruiter has just read what Anuj owned. On desktop this
+// is the only contact action between the hero and the after-case-studies row.
+export const chefkartRoleCta = { label: "Talk to me about a similar role" } as const
+
+// A quiet repeat of the main ask at the end of the last case study.
+export const chefkartCaseStudyLinks = {
+  contactLabel: "Discuss a React Native or React role",
+  resumeLabel: "View my résumé (PDF)",
+} as const

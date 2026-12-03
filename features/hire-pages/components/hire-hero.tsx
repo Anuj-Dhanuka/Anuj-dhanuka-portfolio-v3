@@ -14,7 +14,7 @@ const factLink =
   "py-2.5 underline decoration-brand-300/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 sm:py-0"
 
 // Shared hero for hire-intent pages: breadcrumb, eyebrow pill, type-hero H1 with a gradient phrase, one
-// intro paragraph, linked facts and the two enquiry buttons. The desktop-only portrait is its own 300×300
+// intro paragraph, the two enquiry buttons, then linked facts. The desktop-only portrait is its own 300×300
 // WebP (owner-supplied, 21 November 2026), served directly and not preloaded; the homepage portrait, its
 // preload and cache rules are separate and unchanged.
 // Shared by the seven specialist pages and /hire. The owner's 300×300 PNG converted once to WebP (sharp/libwebp,
@@ -49,13 +49,13 @@ export function HireHero({
   return (
     <header
       data-page-hero
-      className="relative isolate overflow-hidden pb-12 pt-24 text-white md:pb-16 md:pt-32"
+      className="relative isolate overflow-hidden pb-14 pt-22 text-white md:pb-16 md:pt-28 lg:pt-32"
     >
       <HeroBackground />
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <HeroBreadcrumb current={page.breadcrumb} parents={hireBreadcrumbParents(page.path)} />
 
-        <div className="mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-16">
           <div className="min-w-0">
             <p className="type-badge inline-flex items-center gap-2 rounded-full border border-brand-400/25 bg-brand-950/60 px-3 py-1 font-medium text-brand-200">
               <span className="h-2 w-2 rounded-full bg-brand-300" aria-hidden="true" />
@@ -65,6 +65,23 @@ export function HireHero({
               {hero.title} <span className="hero-gradient-text">{hero.titleAccent}</span>
             </h1>
             <p className="type-lead mt-6 max-w-2xl copy-inverse-body">{hero.intro}</p>
+
+            {/* Enquiry buttons sit directly under the intro (owner request, 3 December 2026); the facts follow. */}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              {buttons.map((button, index) => (
+                <LinkButton
+                  key={button.type}
+                  href={button.href}
+                  variant={index === 0 ? "primary" : "outlineInverse"}
+                  data-cta={button.cta}
+                  data-cta-section="hero"
+                  className="min-h-12 w-full px-6 py-3 text-base sm:w-auto"
+                  icon={<ArrowRight className="h-4 w-4" />}
+                >
+                  {button.label}
+                </LinkButton>
+              ))}
+            </div>
 
             <ul
               aria-label="At a glance"
@@ -92,22 +109,6 @@ export function HireHero({
                 </li>
               ))}
             </ul>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              {buttons.map((button, index) => (
-                <LinkButton
-                  key={button.type}
-                  href={button.href}
-                  variant={index === 0 ? "primary" : "outlineInverse"}
-                  data-cta={button.cta}
-                  data-cta-section="hero"
-                  className="min-h-12 w-full px-6 py-3 text-base sm:w-auto"
-                  icon={<ArrowRight className="h-4 w-4" />}
-                >
-                  {button.label}
-                </LinkButton>
-              ))}
-            </div>
           </div>
 
           <div className="relative mx-auto hidden lg:block">

@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, BriefcaseBusiness, MapPin } from "lucide-react
 import { HeroBackground } from "@/components/shared/hero-background"
 import { HeroBreadcrumb } from "@/components/shared/hero-breadcrumb"
 import { LinkButton } from "@/components/ui/link-button"
+import { site } from "@/config/site"
 import { aboutHighlights } from "@/features/about/data/about"
 
 export function AboutHero() {
@@ -11,7 +12,7 @@ export function AboutHero() {
     <section
       data-page-hero
       aria-labelledby="about-hero-heading"
-      className="relative overflow-hidden pb-14 pt-20 text-white md:pb-16 md:pt-24 lg:flex lg:min-h-[680px] lg:items-center lg:pb-12 lg:pt-32 xl:min-h-[720px]"
+      className="relative overflow-hidden pb-14 pt-22 text-white md:pb-16 md:pt-28 lg:flex lg:min-h-[680px] lg:items-center lg:pb-12 lg:pt-32 xl:min-h-[720px]"
     >
       <HeroBackground />
 
@@ -94,7 +95,7 @@ export function AboutHero() {
                   </span>
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-gray-950/70 px-3 py-1.5 text-xs font-medium text-white backdrop-blur">
                     <MapPin className="h-3.5 w-3.5 text-accent1-300" aria-hidden="true" />
-                    Vizianagaram, India
+                    {site.location}
                   </span>
                 </div>
               </div>

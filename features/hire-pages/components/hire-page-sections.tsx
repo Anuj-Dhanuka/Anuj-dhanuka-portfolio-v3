@@ -112,6 +112,7 @@ import type {
   WorkItem,
   WorkVisual,
 } from "@/features/hire-pages/types"
+import { Recommendation } from "@/features/portfolio/components/recommendation"
 import { ProjectPhone } from "@/features/projects/components/project-phone"
 import { ProjectLinks } from "@/features/projects/components/projects"
 import { cn } from "@/lib/utils"
@@ -1299,6 +1300,8 @@ export function HirePageSectionsView({ sections }: { sections: HirePageSections 
         <PageSectionNav items={sections.nav} ariaLabel={sections.navLabel} />
       </div>
       <SelectedWork work={sections.work} />
+      {/* The team recommendation follows the evidence on every hire page (owner request, 3 December 2026). */}
+      <Recommendation placement="hire" />
       <Capabilities
         capabilities={sections.capabilities}
         freelanceContactHref={sections.freelanceContactHref}

@@ -9,7 +9,7 @@ import {
   PartyPopper,
   UtensilsCrossed,
 } from "lucide-react"
-import { Fragment } from "react"
+import { Fragment, type ReactNode } from "react"
 import type { LucideIcon } from "lucide-react"
 
 import { Reveal } from "@/components/shared/reveal"
@@ -253,7 +253,16 @@ function Summary({ scale, demonstrates }: { scale?: readonly string[]; demonstra
   )
 }
 
-export function CaseStudy({ study, index }: { study: ChefkartCaseStudy; index: number }) {
+export function CaseStudy({
+  study,
+  index,
+  footer,
+}: {
+  study: ChefkartCaseStudy
+  index: number
+  // Optional closing row inside the section (the last case study carries the page's mid-page links).
+  footer?: ReactNode
+}) {
   const headingId = `${study.id}-heading`
   const decisionAfter = study.decision?.afterBlock ?? study.blocks.length - 1
   // With a visual, the first two blocks (problem + what I built) stack beside it so both
@@ -367,6 +376,7 @@ export function CaseStudy({ study, index }: { study: ChefkartCaseStudy; index: n
             )}
           </div>
         </Reveal>
+        {footer && <div className="mt-10">{footer}</div>}
       </div>
     </section>
   )

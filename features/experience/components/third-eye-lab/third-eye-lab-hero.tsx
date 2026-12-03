@@ -45,13 +45,13 @@ export function ThirdEyeLabHero() {
   return (
     <header
       data-page-hero
-      className="relative isolate overflow-hidden pb-12 pt-24 text-white md:pb-16 md:pt-32"
+      className="relative isolate overflow-hidden pb-14 pt-22 text-white md:pb-16 md:pt-28 lg:pt-32"
     >
       <HeroBackground />
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <HeroBreadcrumb current="3rd Eye Lab" parents={[{ label: "Experience", href: "/experience" }]} />
 
-        <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-16">
           <div className="min-w-0">
             <p className="type-badge inline-flex items-center gap-2 rounded-full border border-brand-400/25 bg-brand-950/60 px-3 py-1 font-medium text-brand-200">
               <span className="h-2 w-2 rounded-full bg-accent1-400" aria-hidden="true" />

@@ -5,7 +5,12 @@ import { CTA } from "@/components/shared/cta"
 import { site } from "@/config/site"
 import { ChefkartContent } from "@/features/experience/components/chefkart/chefkart-content"
 import { ChefkartHero } from "@/features/experience/components/chefkart/chefkart-hero"
-import { chefkartClosing, chefkartHero, chefkartPage } from "@/features/experience/data/chefkart"
+import {
+  chefkartClosing,
+  chefkartFullTimeHref,
+  chefkartHero,
+  chefkartPage,
+} from "@/features/experience/data/chefkart"
 
 const url = `${site.url}${chefkartPage.path}`
 const image = {
@@ -91,6 +96,7 @@ export default function ChefkartExperiencePage() {
           title={chefkartClosing.title}
           description={chefkartClosing.cta}
           contactLabel="Let’s talk"
+          contactHref={chefkartFullTimeHref}
           resumeLabel="View my résumé"
         >
           {/* Links the two experience case studies to each other. */}

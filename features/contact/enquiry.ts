@@ -20,6 +20,8 @@ export const enquirySources = [
   "figma-to-website",
   // The central Hire Me overview.
   "hire",
+  // The ChefKart experience case study (its after-case-studies link and closing button).
+  "chefkart",
 ] as const
 export type EnquirySource = (typeof enquirySources)[number]
 

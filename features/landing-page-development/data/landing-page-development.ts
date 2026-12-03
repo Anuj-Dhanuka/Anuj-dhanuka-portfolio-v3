@@ -38,7 +38,7 @@ export const landingPageDevelopmentPage = {
     "React and WordPress landing page development by Anuj Dhanuka. Explore relevant work and discuss a responsive page for your campaign, service or product launch.",
   // Implemented 21 November 2026; update both dates (and the sitemap follows) if first deployed later.
   published: "2026-11-21",
-  lastModified: "2026-11-21",
+  lastModified: "2026-12-03",
 } as const satisfies HirePageMeta
 
 export const landingPageDevelopmentImageAlt =

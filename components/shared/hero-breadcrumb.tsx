@@ -15,7 +15,7 @@ export function HeroBreadcrumb({ current, parents = [], tone = "inverse" }: Hero
   return (
     <nav
       aria-label="Breadcrumb"
-      className={`mb-5 text-xs leading-5 ${tone === "inverse" ? "text-brand-200/80" : "text-gray-600 dark:text-gray-300"}`}
+      className={`mb-1 text-xs leading-5 sm:mb-4 ${tone === "inverse" ? "text-brand-200/80" : "text-gray-600 dark:text-gray-300"}`}
     >
       <ol className="flex min-h-11 flex-nowrap items-center gap-2 sm:min-h-0">
         <li className={`${itemClassName} shrink-0 whitespace-nowrap`}>

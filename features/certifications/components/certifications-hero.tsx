@@ -10,7 +10,7 @@ export function CertificationsHero() {
     <section
       data-page-hero
       aria-labelledby="certifications-heading"
-      className="relative overflow-hidden pb-14 pt-20 text-white md:pb-16 md:pt-24 lg:flex lg:min-h-[640px] lg:items-center lg:pb-12 lg:pt-32 xl:min-h-[680px]"
+      className="relative overflow-hidden pb-14 pt-22 text-white md:pb-16 md:pt-28 lg:flex lg:min-h-[640px] lg:items-center lg:pb-12 lg:pt-32 xl:min-h-[680px]"
     >
       <HeroBackground />
       <div className="container relative z-10 mx-auto w-full px-4 sm:px-6 lg:px-8">

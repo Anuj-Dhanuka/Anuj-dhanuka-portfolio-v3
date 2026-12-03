@@ -3,13 +3,19 @@ import { ArrowRight, Briefcase, Check, Code, MessagesSquare, Rocket } from "luci
 
 import { Reveal } from "@/components/shared/reveal"
 import { CenteredSectionHeader } from "@/components/shared/centered-section-header"
+import { LinkButton } from "@/components/ui/link-button"
 import {
   AccentBar,
   homeCard,
   homeCardLift,
   homeIconTile,
 } from "@/features/experience/components/experience-card-styles"
-import { chefkartPhotos, chefkartRole } from "@/features/experience/data/chefkart"
+import {
+  chefkartFullTimeHref,
+  chefkartPhotos,
+  chefkartRole,
+  chefkartRoleCta,
+} from "@/features/experience/data/chefkart"
 import { cn } from "@/lib/utils"
 
 const stageIcons = { before: MessagesSquare, during: Code, after: Rocket }
@@ -96,6 +102,18 @@ export function ChefkartRole() {
             </div>
           </div>
         </Reveal>
+
+        <div className="mt-10 flex justify-center">
+          <LinkButton
+            href={chefkartFullTimeHref}
+            variant="line"
+            data-cta="discuss_similar_role"
+            data-cta-section="role"
+            icon={<ArrowRight className="h-4 w-4" />}
+          >
+            {chefkartRoleCta.label}
+          </LinkButton>
+        </div>
       </div>
     </section>
   )

@@ -55,7 +55,7 @@ const siteJsonLd = {
       url: site.homeUrl,
       name: "Anuj Dhanuka Portfolio",
       description:
-        "Portfolio of Anuj Dhanuka — Software Engineer and Frontend Developer based in Vizianagaram, India, with React.js and React Native experience.",
+        "Portfolio of Anuj Dhanuka — Software Engineer and Frontend Developer based in Visakhapatnam, Andhra Pradesh, India, with React.js and React Native experience.",
       publisher: { "@id": PERSON_ID },
       inLanguage: site.locale,
     },
