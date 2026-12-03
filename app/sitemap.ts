@@ -42,17 +42,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Hire Me overview (/hire, implemented the same day) links to all seven and uses its own content date.
   // December 3 adds the team recommendation to the homepage, the ChefKart case study and all eight hire pages, and changes the stated
   // location to Visakhapatnam on Home, About, Contact, ChefKart, PPCROY, 3rd Eye Lab and the six role and
-  // landing-page hire pages that show it.
+  // landing-page hire pages that show it. At the owner's request every other page also moves to this date
+  // (hero spacing changed site-wide the same day).
   return [
     { url: site.homeUrl, lastModified: "2026-12-03" },
     { url: `${site.url}/about`, lastModified: "2026-12-03" },
-    { url: `${site.url}/experience`, lastModified: "2026-11-20" },
+    { url: `${site.url}/experience`, lastModified: "2026-12-03" },
     { url: `${site.url}${chefkartPage.path}`, lastModified: chefkartPage.lastModified },
     { url: `${site.url}${ppcroyPage.path}`, lastModified: ppcroyPage.lastModified },
     { url: `${site.url}${thirdEyeLabPage.path}`, lastModified: thirdEyeLabPage.lastModified },
-    { url: `${site.url}/skills`, lastModified: "2026-11-21" },
-    { url: `${site.url}/projects`, lastModified: "2026-11-02" },
-    { url: `${site.url}/certifications`, lastModified: "2026-10-03" },
+    { url: `${site.url}/skills`, lastModified: "2026-12-03" },
+    { url: `${site.url}/projects`, lastModified: "2026-12-03" },
+    { url: `${site.url}/certifications`, lastModified: "2026-12-03" },
     { url: `${site.url}/contact`, lastModified: "2026-12-03" },
     { url: `${site.url}${hirePage.path}`, lastModified: hirePage.lastModified },
     { url: `${site.url}${reactDeveloperPage.path}`, lastModified: reactDeveloperPage.lastModified },
