@@ -12,6 +12,7 @@ import { figmaToWebsitePage } from "@/features/figma-to-website/data/figma-to-we
 import { landingPageDevelopmentPage } from "@/features/landing-page-development/data/landing-page-development"
 import { wordpressDeveloperPage } from "@/features/wordpress-developer/data/wordpress-developer"
 import { caseStudyProjects, projectPath } from "@/features/projects/project-details"
+import { blogIndex, blogPostPath, blogPosts } from "@/features/blog/data/posts"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Explicit dates track meaningful page-specific changes, not build/request time.
@@ -44,6 +45,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // location to Visakhapatnam on Home, About, Contact, ChefKart, PPCROY, 3rd Eye Lab and the six role and
   // landing-page hire pages that show it. At the owner's request every other page also moves to this date
   // (hero spacing changed site-wide the same day).
+  // December 4 publishes the blog and its first article (implemented locally that day; move the dates in
+  // features/blog/data/posts.ts to the real release day if it ships later) and links the article from the
+  // Shopify developer page. Article entries use each post's own lastModified.
   return [
     { url: site.homeUrl, lastModified: "2026-12-03" },
     { url: `${site.url}/about`, lastModified: "2026-12-03" },
@@ -69,6 +73,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: landingPageDevelopmentPage.lastModified,
     },
     { url: `${site.url}${figmaToWebsitePage.path}`, lastModified: figmaToWebsitePage.lastModified },
+    { url: `${site.url}${blogIndex.path}`, lastModified: blogIndex.lastModified },
+    ...blogPosts.map((post) => ({
+      url: `${site.url}${blogPostPath(post)}`,
+      lastModified: post.lastModified,
+    })),
     ...caseStudyProjects.map((project) => ({
       url: `${site.url}${projectPath(project)}`,
       lastModified: project.caseStudy.lastModified,
