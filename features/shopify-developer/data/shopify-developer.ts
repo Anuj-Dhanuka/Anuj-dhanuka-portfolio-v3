@@ -35,7 +35,7 @@ export const shopifyDeveloperPage = {
     "Hire Anuj Dhanuka, a Shopify developer in India, for store development, theme customization and Liquid features. Explore PhoolKalaa and Phoria Jewellery.",
   // Implemented 21 November 2026; update both dates (and the sitemap follows) if first deployed later.
   published: "2026-11-21",
-  lastModified: "2026-12-03",
+  lastModified: "2026-12-04",
 } as const satisfies HirePageMeta
 
 export const shopifyDeveloperImageAlt =
@@ -332,6 +332,13 @@ export const shopifyDeveloperFaqs: readonly FaqItem[] = [
     question: "Can you customize my existing Shopify theme, or do I need a new store?",
     answer:
       "I can work on an existing Shopify theme. A specific layout or product-feature request may only need a focused customization. A broader redesign or new build depends on the current setup and your requirements; we would review those before deciding.",
+    // The informational guide on the same decision (theme editor, theme code or an app); 4 December 2026.
+    links: [
+      {
+        label: "Read my guide to customizing a Shopify product page",
+        href: "/blog/customize-shopify-product-page",
+      },
+    ],
   },
   {
     question: "Can you add combo products or custom product choices?",

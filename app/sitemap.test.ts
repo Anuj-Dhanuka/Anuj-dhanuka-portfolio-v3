@@ -28,6 +28,8 @@ describe("public sitemap", () => {
       "https://anujdhanuka.com/wordpress-developer",
       "https://anujdhanuka.com/landing-page-development",
       "https://anujdhanuka.com/figma-to-website",
+      "https://anujdhanuka.com/blog",
+      "https://anujdhanuka.com/blog/customize-shopify-product-page",
       "https://anujdhanuka.com/projects/quizwar",
       "https://anujdhanuka.com/projects/mopedo",
       "https://anujdhanuka.com/projects/rekha-maa-ki-rasoi",
