@@ -8,7 +8,7 @@ export const thirdEyeLabPage = {
   path: "/experience/third-eye-lab",
   published: "2026-11-07",
   // 4. Content date for the sitemap.
-  lastModified: "2026-12-03",
+  lastModified: "2026-12-07",
   title: "3rd Eye Lab | React Native Internship | Anuj Dhanuka",
   description:
     "How Anuj Dhanuka moved from learning React Native to delivering a mobile assignment at 3rd Eye Lab using JavaScript, Firebase, Git and mobile UI fundamentals.",

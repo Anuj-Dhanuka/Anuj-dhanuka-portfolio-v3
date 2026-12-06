@@ -35,7 +35,7 @@ export const shopifyDeveloperPage = {
     "Hire Anuj Dhanuka, a Shopify developer in India, for store development, theme customization and Liquid features. Explore PhoolKalaa and Phoria Jewellery.",
   // Implemented 21 November 2026; update both dates (and the sitemap follows) if first deployed later.
   published: "2026-11-21",
-  lastModified: "2026-12-04",
+  lastModified: "2026-12-07",
 } as const satisfies HirePageMeta
 
 export const shopifyDeveloperImageAlt =

@@ -32,7 +32,7 @@ export const wordpressDeveloperPage = {
     "Hire Anuj Dhanuka for WordPress and Elementor websites, responsive business pages and clear enquiry journeys. Explore projects and discuss your requirements.",
   // Implemented 21 November 2026; update both dates (and the sitemap follows) if first deployed later.
   published: "2026-11-21",
-  lastModified: "2026-12-03",
+  lastModified: "2026-12-07",
 } as const satisfies HirePageMeta
 
 export const wordpressDeveloperImageAlt =

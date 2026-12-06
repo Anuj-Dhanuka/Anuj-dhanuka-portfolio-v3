@@ -4,3 +4,6 @@ node_modules
 out
 package-lock.json
 public
+
+# Article code examples are shown to readers verbatim (React-docs style); keep their formatting.
+features/blog/examples

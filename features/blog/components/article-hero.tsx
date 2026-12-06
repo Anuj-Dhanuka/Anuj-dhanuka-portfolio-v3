@@ -25,7 +25,9 @@ export function ArticleHero({ post, aside }: { post: BlogPost; aside?: ReactNode
               <span className="h-2 w-2 rounded-full bg-brand-300" aria-hidden="true" />
               {post.category}
             </p>
-            <h1 className="type-hero mt-5 max-w-3xl text-white">{post.headline}</h1>
+            <h1 className="type-hero mt-5 max-w-3xl text-white">
+              <HeadlineWithAccent headline={post.headline} accent={post.headlineAccent} />
+            </h1>
             <p className="type-lead mt-6 max-w-2xl copy-inverse-body">{post.excerpt}</p>
 
             <p className="type-small mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-brand-100">
@@ -60,5 +62,19 @@ export function ArticleHero({ post, aside }: { post: BlogPost; aside?: ReactNode
         </div>
       </div>
     </header>
+  )
+}
+
+// The headline with its accent phrase in the hero gradient (the homepage and hire-page H1 treatment). The
+// text is unchanged, so the H1 still reads exactly as the BlogPosting headline.
+function HeadlineWithAccent({ headline, accent }: { headline: string; accent: string }) {
+  const start = headline.indexOf(accent)
+  if (start === -1) return headline
+  return (
+    <>
+      {headline.slice(0, start)}
+      <span className="hero-gradient-text">{accent}</span>
+      {headline.slice(start + accent.length)}
+    </>
   )
 }

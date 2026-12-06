@@ -82,7 +82,7 @@ export const projects: Project[] = [
     icon: "mobile",
     caseStudy: {
       slug: "quizwar",
-      lastModified: "2026-12-03",
+      lastModified: "2026-12-07",
       summary:
         "QuizWar is an independent React Native mobile quiz app I built with OTP authentication, category-based gameplay, user profiles and performance tracking.",
       metaDescription:
@@ -198,7 +198,7 @@ export const projects: Project[] = [
     id: "mopedo",
     caseStudy: {
       slug: "mopedo",
-      lastModified: "2026-12-03",
+      lastModified: "2026-12-07",
       // Search-only description; the frozen case-study content is unchanged.
       metaDescription:
         "Mopedo is a responsive React frontend demo for bike taxi, food and goods delivery. I designed its interface and built the frontend from scratch.",
@@ -359,7 +359,7 @@ export const projects: Project[] = [
     imageFit: "cover",
     caseStudy: {
       slug: "rekha-maa-ki-rasoi",
-      lastModified: "2026-12-03",
+      lastModified: "2026-12-07",
       summary:
         "Rekha Maa Ki Rasoi began as a homemade-food business idea proposed by my mother. We shaped the meal plans and pricing together, and I turned the idea into a live digital experience by owning its information architecture, visual direction, copy, responsive design and WordPress/Elementor delivery.",
       metaDescription:
@@ -499,7 +499,7 @@ export const projects: Project[] = [
     imageFit: "cover",
     caseStudy: {
       slug: "rama-technical-college",
-      lastModified: "2026-12-03",
+      lastModified: "2026-12-07",
       summary:
         "A freelance project I took on through a friend, who handled the college directly. I designed and built the homepage for a vocational training institute in Kushinagar, Uttar Pradesh, turning its courses, credentials and student information into one page that guides students and parents to enquire.",
       metaTitle: "Rama Technical College Homepage | Anuj Dhanuka",

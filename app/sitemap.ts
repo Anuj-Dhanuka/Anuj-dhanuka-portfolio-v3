@@ -48,18 +48,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // December 4 publishes the blog and its first article (implemented locally that day; move the dates in
   // features/blog/data/posts.ts to the real release day if it ships later) and links the article from the
   // Shopify developer page. Article entries use each post's own lastModified. December 6 adds the Shopify
-  // website cost guide (same date rule) and moves the listing's date.
+  // website cost guide (same date rule); December 7 adds the React interview guide and moves the listing's date; at the owner's request every
+  // other page except the two Shopify articles (unchanged content) also moves to this date.
   return [
-    { url: site.homeUrl, lastModified: "2026-12-03" },
-    { url: `${site.url}/about`, lastModified: "2026-12-03" },
-    { url: `${site.url}/experience`, lastModified: "2026-12-03" },
+    { url: site.homeUrl, lastModified: "2026-12-07" },
+    { url: `${site.url}/about`, lastModified: "2026-12-07" },
+    { url: `${site.url}/experience`, lastModified: "2026-12-07" },
     { url: `${site.url}${chefkartPage.path}`, lastModified: chefkartPage.lastModified },
     { url: `${site.url}${ppcroyPage.path}`, lastModified: ppcroyPage.lastModified },
     { url: `${site.url}${thirdEyeLabPage.path}`, lastModified: thirdEyeLabPage.lastModified },
-    { url: `${site.url}/skills`, lastModified: "2026-12-03" },
-    { url: `${site.url}/projects`, lastModified: "2026-12-03" },
-    { url: `${site.url}/certifications`, lastModified: "2026-12-03" },
-    { url: `${site.url}/contact`, lastModified: "2026-12-03" },
+    { url: `${site.url}/skills`, lastModified: "2026-12-07" },
+    { url: `${site.url}/projects`, lastModified: "2026-12-07" },
+    { url: `${site.url}/certifications`, lastModified: "2026-12-07" },
+    { url: `${site.url}/contact`, lastModified: "2026-12-07" },
     { url: `${site.url}${hirePage.path}`, lastModified: hirePage.lastModified },
     { url: `${site.url}${reactDeveloperPage.path}`, lastModified: reactDeveloperPage.lastModified },
     {

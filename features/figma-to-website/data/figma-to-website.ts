@@ -40,7 +40,7 @@ export const figmaToWebsitePage = {
     "Figma to website development by Anuj Dhanuka using React or WordPress. Responsive layouts, thoughtful UI details and editable pages. Discuss your design.",
   // Implemented 21 November 2026; update both dates (and the sitemap follows) if first deployed later.
   published: "2026-11-21",
-  lastModified: "2026-12-03",
+  lastModified: "2026-12-07",
 } as const satisfies HirePageMeta
 
 export const figmaToWebsiteImageAlt = "Figma to website development with React and WordPress by Anuj Dhanuka"

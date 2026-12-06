@@ -8,6 +8,7 @@ import {
   InternalLink,
   OL,
   P,
+  ReviewNote,
   SourceLink,
   Strong,
   UL,
@@ -224,12 +225,12 @@ const workedExampleRows: readonly ArticleTableRow[] = [
 export function ShopifyWebsiteCostIndiaArticle() {
   return (
     <>
-      <p className="type-small copy-body rounded-lg border border-gray-200 px-4 py-3 dark:border-gray-800">
+      <ReviewNote>
         <Strong>
           Pricing checked: <time dateTime={pricingChecked.iso}>{pricingChecked.label}</time>.
         </Strong>{" "}
         Prices and offers may change; check the linked providers before purchasing.
-      </p>
+      </ReviewNote>
 
       <ArticleSection id="how-much-it-costs" title="How much does a Shopify website cost in India?">
         <P>
