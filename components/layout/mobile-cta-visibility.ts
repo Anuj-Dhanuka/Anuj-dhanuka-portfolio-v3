@@ -1,4 +1,5 @@
 import { hireHub, hirePages } from "@/config/hire-pages"
+import { blogIndex, blogPostPath, blogPosts } from "@/features/blog/data/posts"
 import { whatsappLink } from "@/lib/whatsapp"
 
 // Pure display rules for the mobile bottom CTA bar, kept separate from the DOM wiring so they can be tested.
@@ -74,4 +75,18 @@ export function hireWhatsappHref(pathname: string | null): string | null {
     ? `Hi Anuj, I found your ${page.label} page and would like to discuss working with you.`
     : "Hi Anuj, I found your Hire Me page and would like to discuss working with you."
   return whatsappLink(message)
+}
+
+// The blog (listing and each post) also swaps "View resume" for WhatsApp, and adds one line above the buttons
+// saying it is free to ask (owner request, 6 December 2026): readers are store owners, not recruiters. Null
+// on every other page; unknown /blog/ paths (404) get nothing.
+export function blogQuickContact(pathname: string | null): { prompt: string; whatsappHref: string } | null {
+  if (!pathname) return null
+  const source =
+    pathname === blogIndex.path ? blogIndex : blogPosts.find((post) => blogPostPath(post) === pathname)
+  if (!source) return null
+  return {
+    prompt: source.quickContact.prompt,
+    whatsappHref: whatsappLink(source.quickContact.whatsappMessage),
+  }
 }
