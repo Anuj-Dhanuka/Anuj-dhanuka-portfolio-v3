@@ -9,7 +9,7 @@ import { Menu, X, Phone } from "lucide-react"
 import { smoothScroll } from "@/utils/smooth-scroll"
 import { cn } from "@/lib/utils"
 import { site } from "@/config/site"
-import { hireWhatsappHref } from "@/components/layout/mobile-cta-visibility"
+import { blogQuickContact, hireWhatsappHref } from "@/components/layout/mobile-cta-visibility"
 import { whatsappGeneralMessage, whatsappLink } from "@/lib/whatsapp"
 import {
   DesktopProjectsMenu,
@@ -141,6 +141,8 @@ export function Navbar({
     { name: "Experience", href: "/experience" },
     { name: "Projects", href: "/projects" },
     { name: "Certifications", href: "/certifications" },
+    // Menu sheet only: the desktop row already needs about 1,060px of the 1,280px from xl.
+    { name: "Blog", href: "/blog", mobileOnly: true },
     // The Hire Me overview, with the seven specialist pages in its dropdown.
     { name: "Hire Me", href: "/hire" },
     { name: "Contact", href: "/contact" },
@@ -210,59 +212,61 @@ export function Navbar({
               container gives between 1024 and 1279px, so those widths use the menu sheet instead of
               wrapping or shortened labels. */}
           <nav className="hidden xl:flex items-center space-x-1">
-            {navLinks.map((link) =>
-              navMenus[link.href] ? (
-                // Experience and Projects keep their page link and add a hover/disclosure dropdown of detail pages.
-                <div
-                  key={link.name}
-                  className={cn(
-                    // The pill stays highlighted while the pointer is inside the dropdown, which is a descendant.
-                    "flex items-center rounded-md pr-1 transition-colors",
-                    isActive(link.href)
-                      ? "text-white bg-purple-800 dark:bg-purple-600 shadow-md"
-                      : solidHeader
-                        ? "copy-heading hover:text-white hover:bg-purple-700 dark:hover:text-white dark:hover:bg-purple-700"
-                        : "text-white hover:bg-purple-700/90 dark:hover:bg-purple-700",
-                  )}
-                >
-                  <DesktopProjectsMenu
-                    items={navMenus[link.href].items}
-                    label={link.name}
-                    href={link.href}
-                    allLabel={navMenus[link.href].allLabel}
-                    pathname={pathname}
-                    isActive={isActive(link.href)}
-                    onNavigate={handleNavigation}
-                    linkClassName="pl-2 xl:pl-3 py-2 rounded-md text-sm font-medium"
-                  />
-                </div>
-              ) : (
-                <div key={link.name} className="transition-transform hover:-translate-y-0.5">
-                  <Link
-                    href={link.href}
-                    onClick={(e) => handleNavigation(e, link.href)}
+            {navLinks
+              .filter((link) => !link.mobileOnly)
+              .map((link) =>
+                navMenus[link.href] ? (
+                  // Experience and Projects keep their page link and add a hover/disclosure dropdown of detail pages.
+                  <div
+                    key={link.name}
                     className={cn(
-                      "px-2 xl:px-3 py-2 rounded-md text-sm font-medium transition-colors relative group",
+                      // The pill stays highlighted while the pointer is inside the dropdown, which is a descendant.
+                      "flex items-center rounded-md pr-1 transition-colors",
                       isActive(link.href)
                         ? "text-white bg-purple-800 dark:bg-purple-600 shadow-md"
                         : solidHeader
                           ? "copy-heading hover:text-white hover:bg-purple-700 dark:hover:text-white dark:hover:bg-purple-700"
-                          : "text-white hover:text-white hover:bg-purple-700/90 dark:text-white dark:hover:bg-purple-700",
+                          : "text-white hover:bg-purple-700/90 dark:hover:bg-purple-700",
                     )}
-                    aria-current={isActive(link.href) ? "page" : undefined}
                   >
-                    {link.name}
-
-                    {/* Animated underline effect on hover */}
-                    <span
-                      className={`absolute bottom-0 left-0 h-0.5 bg-white rounded-full w-0 group-hover:w-full transition-all duration-300 ${
-                        isActive(link.href) ? "opacity-0" : "opacity-100"
-                      }`}
+                    <DesktopProjectsMenu
+                      items={navMenus[link.href].items}
+                      label={link.name}
+                      href={link.href}
+                      allLabel={navMenus[link.href].allLabel}
+                      pathname={pathname}
+                      isActive={isActive(link.href)}
+                      onNavigate={handleNavigation}
+                      linkClassName="pl-2 xl:pl-3 py-2 rounded-md text-sm font-medium"
                     />
-                  </Link>
-                </div>
-              ),
-            )}
+                  </div>
+                ) : (
+                  <div key={link.name} className="transition-transform hover:-translate-y-0.5">
+                    <Link
+                      href={link.href}
+                      onClick={(e) => handleNavigation(e, link.href)}
+                      className={cn(
+                        "px-2 xl:px-3 py-2 rounded-md text-sm font-medium transition-colors relative group",
+                        isActive(link.href)
+                          ? "text-white bg-purple-800 dark:bg-purple-600 shadow-md"
+                          : solidHeader
+                            ? "copy-heading hover:text-white hover:bg-purple-700 dark:hover:text-white dark:hover:bg-purple-700"
+                            : "text-white hover:text-white hover:bg-purple-700/90 dark:text-white dark:hover:bg-purple-700",
+                      )}
+                      aria-current={isActive(link.href) ? "page" : undefined}
+                    >
+                      {link.name}
+
+                      {/* Animated underline effect on hover */}
+                      <span
+                        className={`absolute bottom-0 left-0 h-0.5 bg-white rounded-full w-0 group-hover:w-full transition-all duration-300 ${
+                          isActive(link.href) ? "opacity-0" : "opacity-100"
+                        }`}
+                      />
+                    </Link>
+                  </div>
+                ),
+              )}
             <div className="pl-1 transition-transform hover:scale-105">
               <Button
                 asChild
@@ -410,7 +414,11 @@ export function Navbar({
               </a>
               {/* Prefilled message: page-specific on the hire pages, general elsewhere. */}
               <a
-                href={hireWhatsappHref(pathname) ?? whatsappLink(whatsappGeneralMessage)}
+                href={
+                  hireWhatsappHref(pathname) ??
+                  blogQuickContact(pathname)?.whatsappHref ??
+                  whatsappLink(whatsappGeneralMessage)
+                }
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsOpen(false)}

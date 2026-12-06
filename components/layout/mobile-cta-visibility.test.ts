@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import {
+  blogQuickContact,
   isEditableElement,
   hireWhatsappHref,
   isHirePath,
@@ -97,5 +98,41 @@ describe("hire-page WhatsApp message", () => {
 
   it("returns nothing outside the hire pages", () => {
     for (const path of ["/", "/contact", "/projects/mopedo"]) expect(hireWhatsappHref(path)).toBeNull()
+  })
+})
+
+describe("blog quick contact", () => {
+  const message = (path: string) => {
+    const contact = blogQuickContact(path)
+    return contact && new URL(contact.whatsappHref).searchParams.get("text")
+  }
+
+  it("applies to the blog listing and each published post, with a page-specific WhatsApp message", () => {
+    expect(blogQuickContact("/blog")?.whatsappHref).toMatch(/^https:\/\/wa\.me\/918978264705\?text=/)
+    expect(message("/blog")).toBe("Hi Anuj, I found your blog and have a question about my store or website.")
+    expect(message("/blog/customize-shopify-product-page")).toContain(
+      "your guide on customizing a Shopify product page",
+    )
+    expect(message("/blog/shopify-website-cost-india")).toBe(
+      "Hi Anuj, I read your guide on Shopify website costs in India and would like to discuss my store.",
+    )
+  })
+
+  it("says the conversation is free, never the development work", () => {
+    for (const path of [
+      "/blog",
+      "/blog/customize-shopify-product-page",
+      "/blog/shopify-website-cost-india",
+    ]) {
+      const prompt = blogQuickContact(path)!.prompt
+      expect(prompt).toMatch(/Ask me, it’s free\.$/)
+      expect(prompt).not.toMatch(/free (?:customi[sz]ation|development|work|fix)/i)
+    }
+  })
+
+  it("returns nothing outside the blog, for unknown posts and on hire pages", () => {
+    for (const path of ["/", "/contact", "/shopify-developer", "/blog/unknown-post", null]) {
+      expect(blogQuickContact(path)).toBeNull()
+    }
   })
 })

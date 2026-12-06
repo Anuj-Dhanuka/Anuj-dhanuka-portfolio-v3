@@ -462,3 +462,13 @@
     bottom: calc(var(--mobile-cta-space, 5rem) + 1rem);
   }
 }
+
+/* Blog articles on desktop: the base rule's overflow-x: hidden makes body a scroll container, which stops
+   position: sticky. clip hides sideways overflow the same way without creating a scroll container, so the
+   article's left table of contents can stick. Scoped to pages with [data-sticky-toc] from xl; browsers
+   without :has() or clip keep the base rule and the contents simply scroll with the page. */
+@media (min-width: 1280px) {
+  body:has([data-sticky-toc]) {
+    overflow-x: clip;
+  }
+}

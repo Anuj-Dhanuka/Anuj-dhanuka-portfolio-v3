@@ -47,7 +47,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // (hero spacing changed site-wide the same day).
   // December 4 publishes the blog and its first article (implemented locally that day; move the dates in
   // features/blog/data/posts.ts to the real release day if it ships later) and links the article from the
-  // Shopify developer page. Article entries use each post's own lastModified.
+  // Shopify developer page. Article entries use each post's own lastModified. December 6 adds the Shopify
+  // website cost guide (same date rule) and moves the listing's date.
   return [
     { url: site.homeUrl, lastModified: "2026-12-03" },
     { url: `${site.url}/about`, lastModified: "2026-12-03" },

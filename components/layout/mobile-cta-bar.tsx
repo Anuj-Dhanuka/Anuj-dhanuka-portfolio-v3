@@ -12,6 +12,7 @@ import {
   MOBILE_MENU_ATTRIBUTE,
   PAGE_HERO_ATTRIBUTE,
   isEditableElement,
+  blogQuickContact,
   hireWhatsappHref,
   isMobileCtaVisible,
   isPastHero,
@@ -36,7 +37,8 @@ export function MobileCtaBar() {
   const hasHero = hero?.path === pathname
   const pastHero = hasHero && hero.pastHero
   const hideRegionVisible = hideRegion?.path === pathname && hideRegion.visible
-  const whatsappHref = hireWhatsappHref(pathname)
+  const blogContact = blogQuickContact(pathname)
+  const whatsappHref = hireWhatsappHref(pathname) ?? blogContact?.whatsappHref ?? null
 
   // Per route: observe the marked opening section and any contact-form regions. Re-runs on client-side
   // navigation and Back/Forward because the pathname changes.
@@ -111,6 +113,12 @@ export function MobileCtaBar() {
     }
   }, [hasHero])
 
+  // 48px buttons by default; 44px (the minimum touch target) on the blog, where the prompt line sits above.
+  const buttonSize = cn(
+    "h-auto whitespace-normal px-3 text-center leading-tight",
+    blogContact ? "min-h-11" : "min-h-12",
+  )
+
   const visible = isMobileCtaVisible({ hasHero, pastHero, menuOpen, hideRegionVisible, editing, focusInBar })
 
   // While the bar is showing, other floating controls (the homepage Back to top button) move above it.
@@ -129,13 +137,22 @@ export function MobileCtaBar() {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusInBar(false)
       }}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 border-t border-purple-100 bg-white/95 px-4 pt-3 shadow-[0_-8px_24px_rgba(76,29,149,0.08)] backdrop-blur-md transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none dark:border-purple-800/40 dark:bg-gray-950/95 dark:shadow-[0_-8px_24px_rgba(0,0,0,0.4)] md:hidden",
-        "pb-[max(0.75rem,env(safe-area-inset-bottom))]",
+        "fixed inset-x-0 bottom-0 z-40 border-t border-purple-100 bg-white/95 px-4 shadow-[0_-8px_24px_rgba(76,29,149,0.08)] backdrop-blur-md transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none dark:border-purple-800/40 dark:bg-gray-950/95 dark:shadow-[0_-8px_24px_rgba(0,0,0,0.4)] md:hidden",
+        // The blog bar carries a one-line prompt, so it uses tighter spacing and 44px buttons to stay short.
+        blogContact
+          ? "pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2"
+          : "pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3",
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0",
       )}
     >
       {/* Two columns at normal text size (8rem fits twice at 320px); enlarged text grows the rem minimum,
           so the buttons stack instead of clipping their labels. */}
+      {/* Blog pages only: one short line saying it is free to ask (owner request, 6 December 2026). */}
+      {blogContact && (
+        <p className="mb-1.5 text-balance text-center text-xs font-medium leading-5 text-gray-800 dark:text-gray-100">
+          {blogContact.prompt}
+        </p>
+      )}
       <nav aria-label="Quick contact" className="grid grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] gap-3">
         {whatsappHref ? (
           <a
@@ -146,10 +163,7 @@ export function MobileCtaBar() {
             // GA4 records the chat link without the message (the page is already reported).
             data-cta-destination={site.whatsappHref}
             data-cta-section="mobile_sticky"
-            className={cn(
-              linkButtonVariants({ variant: "outline" }),
-              "h-auto min-h-12 whitespace-normal px-3 text-center leading-tight",
-            )}
+            className={cn(linkButtonVariants({ variant: "outline" }), buttonSize)}
           >
             <FaWhatsapp className="h-4 w-4 flex-none" aria-hidden="true" />
             <span>
@@ -161,10 +175,7 @@ export function MobileCtaBar() {
             href={site.resumeHref}
             data-cta="view_resume"
             data-cta-section="mobile_sticky"
-            className={cn(
-              linkButtonVariants({ variant: "outline" }),
-              "h-auto min-h-12 whitespace-normal px-3 text-center leading-tight",
-            )}
+            className={cn(linkButtonVariants({ variant: "outline" }), buttonSize)}
           >
             <FileText className="h-4 w-4 flex-none" aria-hidden="true" />
             <span>
@@ -176,10 +187,7 @@ export function MobileCtaBar() {
           href={site.phoneHref}
           data-cta="call_anuj"
           data-cta-section="mobile_sticky"
-          className={cn(
-            linkButtonVariants({ variant: "primary" }),
-            "h-auto min-h-12 whitespace-normal px-3 text-center leading-tight",
-          )}
+          className={cn(linkButtonVariants({ variant: "primary" }), buttonSize)}
         >
           <Phone className="h-4 w-4 flex-none" aria-hidden="true" />
           <span>
