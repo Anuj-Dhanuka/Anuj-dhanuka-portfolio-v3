@@ -109,12 +109,18 @@ describe("blog quick contact", () => {
 
   it("applies to the blog listing and each published post, with a page-specific WhatsApp message", () => {
     expect(blogQuickContact("/blog")?.whatsappHref).toMatch(/^https:\/\/wa\.me\/918978264705\?text=/)
-    expect(message("/blog")).toBe("Hi Anuj, I found your blog and have a question about my store or website.")
+    expect(message("/blog")).toBe("Hi Anuj, I found your blog and have a question about my project.")
     expect(message("/blog/customize-shopify-product-page")).toContain(
       "your guide on customizing a Shopify product page",
     )
     expect(message("/blog/shopify-website-cost-india")).toBe(
       "Hi Anuj, I read your guide on Shopify website costs in India and would like to discuss my store.",
+    )
+    expect(message("/blog/react-interview-questions-coding-challenges")).toBe(
+      "Hi Anuj, I read your guide on React interview questions and would like to discuss a React project.",
+    )
+    expect(blogQuickContact("/blog/react-interview-questions-coding-challenges")?.prompt).toBe(
+      "Need help with a React project? Ask me, it’s free.",
     )
   })
 
@@ -123,6 +129,7 @@ describe("blog quick contact", () => {
       "/blog",
       "/blog/customize-shopify-product-page",
       "/blog/shopify-website-cost-india",
+      "/blog/react-interview-questions-coding-challenges",
     ]) {
       const prompt = blogQuickContact(path)!.prompt
       expect(prompt).toMatch(/Ask me, it’s free\.$/)

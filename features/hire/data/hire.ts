@@ -31,7 +31,7 @@ export const hirePage = {
     "Hire Anuj Dhanuka for React, React Native, WordPress and Shopify development. Explore services, review projects, or discuss freelance and full-time work.",
   published: "2026-11-21",
   // Content date: move to the actual release day if the page ships later.
-  lastModified: "2026-12-03",
+  lastModified: "2026-12-07",
   breadcrumb: hireHub.label,
   social: {
     title: "Hire Anuj Dhanuka",

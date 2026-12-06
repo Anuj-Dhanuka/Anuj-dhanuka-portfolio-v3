@@ -34,7 +34,7 @@ export const frontendDeveloperPage = {
     "Hire Anuj Dhanuka, a frontend developer in India, for full-time roles or freelance projects. Explore responsive websites, interface work and project examples.",
   // Implemented 21 November 2026; update both dates (and the sitemap follows) if first deployed later.
   published: "2026-11-21",
-  lastModified: "2026-12-03",
+  lastModified: "2026-12-07",
 } as const satisfies HirePageMeta
 
 export const frontendDeveloperImageAlt =

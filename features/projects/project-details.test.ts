@@ -56,7 +56,7 @@ describe("project publication boundaries", () => {
     const serialized = JSON.stringify(project)
 
     expect(project?.liveLink).toBe("https://rekhamaakirasoi.com/")
-    expect(project?.caseStudy.lastModified).toBe("2026-12-03")
+    expect(project?.caseStudy.lastModified).toBe("2026-12-07")
     expect(project?.caseStudy.screenshots).toHaveLength(7)
     expect(serialized).toMatch(/WordPress/)
     expect(serialized).toMatch(/Elementor/)
@@ -75,7 +75,7 @@ describe("project publication boundaries", () => {
     const serialized = JSON.stringify(project)
 
     expect(project?.liveLink).toBe("https://rtceindia.in/")
-    expect(project?.caseStudy.lastModified).toBe("2026-12-03")
+    expect(project?.caseStudy.lastModified).toBe("2026-12-07")
     expect(project?.caseStudy.screenshots).toHaveLength(7)
     expect(serialized).toMatch(/homepage/)
     expect(serialized).toMatch(/Elementor/)

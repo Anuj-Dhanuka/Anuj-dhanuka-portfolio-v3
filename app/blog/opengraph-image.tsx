@@ -7,7 +7,7 @@ export const contentType = "image/png"
 export default function BlogImage() {
   return hireOgImage({
     kicker: "BLOG",
-    title: "Shopify and web development guides",
+    title: "React, frontend and Shopify guides",
     subtitle: "Practical, source-linked guides by Anuj Dhanuka",
     path: "/blog",
     footerName: false,

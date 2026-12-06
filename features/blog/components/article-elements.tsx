@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowUpRight, ChevronDown } from "lucide-react"
+import { ArrowUpRight, CalendarCheck, ChevronDown, ListOrdered } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { TocScrollSpy } from "@/features/blog/components/toc-scroll-spy"
@@ -14,10 +14,15 @@ const linkClass =
 
 export function ArticleSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mt-14 first:mt-0 md:mt-16">
-      <h2 id={`${id}-title`} className="type-section copy-heading">
+    <section id={id} aria-labelledby={`${id}-title`} className="mt-16 first:mt-0 md:mt-20">
+      <h2 id={`${id}-title`} className="article-heading type-section copy-heading">
         {title}
       </h2>
+      {/* The homepage section rule (brand to accent), grown into place as the heading scrolls in. */}
+      <div
+        className="article-rule mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-brand-600 to-accent1-600 dark:from-brand-500 dark:to-accent1-500"
+        aria-hidden="true"
+      />
       {children}
     </section>
   )
@@ -70,12 +75,34 @@ export function InternalLink({ href, cta, children }: { href: string; cta?: stri
   )
 }
 
-// A restrained aside: tinted surface, brand rule on the left, an optional small label.
+// A restrained aside in the homepage card style: soft brand-to-accent tint, gradient rule on the left, an
+// optional accent label.
 export function Callout({ label, children }: { label?: string; children: ReactNode }) {
   return (
-    <div className="mt-6 rounded-lg border border-brand-100 border-l-4 border-l-brand-500 bg-brand-50/60 px-5 py-4 dark:border-brand-900/50 dark:border-l-brand-400 dark:bg-brand-950/25">
-      {label && <p className="type-label text-brand-700 dark:text-brand-300">{label}</p>}
+    <div className="relative mt-6 overflow-hidden rounded-2xl border border-brand-100 bg-gradient-to-br from-brand-50/90 via-white to-accent1-50/70 py-5 pl-6 pr-5 shadow-[0_16px_45px_rgba(91,33,182,0.06)] dark:border-brand-900/50 dark:from-brand-950/40 dark:via-gray-950 dark:to-accent1-950/25">
+      <span
+        className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-brand-600 to-accent1-600 dark:from-brand-500 dark:to-accent1-500"
+        aria-hidden="true"
+      />
+      {label && (
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent1-600 dark:text-accent1-300">
+          {label}
+        </p>
+      )}
       <div className={cn("type-body copy-body [&>p:first-child]:mt-0", label && "mt-1")}>{children}</div>
+    </div>
+  )
+}
+
+// The dated review note at the top of an article (pricing or technical review), as a homepage-style card.
+export function ReviewNote({ children }: { children: ReactNode }) {
+  return (
+    <div className="type-small copy-body flex gap-3 rounded-2xl border border-brand-100 bg-white/80 px-5 py-4 shadow-[0_16px_45px_rgba(91,33,182,0.06)] backdrop-blur dark:border-brand-900/50 dark:bg-gray-950/60">
+      <CalendarCheck
+        className="mt-0.5 h-4 w-4 flex-none text-brand-600 dark:text-brand-300"
+        aria-hidden="true"
+      />
+      <p>{children}</p>
     </div>
   )
 }
@@ -98,9 +125,11 @@ export function DecisionTable({
   const mobileLabel =
     "type-caption block font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-300 md:hidden"
   return (
-    <div className="mt-6">
+    <div className="mt-6 md:overflow-hidden md:rounded-2xl md:border md:border-brand-100 md:bg-white md:px-2 md:pb-1 md:pt-4 md:shadow-[0_16px_45px_rgba(91,33,182,0.06)] dark:md:border-brand-900/50 dark:md:bg-gray-950">
       <table role="table" className="block w-full border-collapse text-left md:table">
-        <caption className="type-small copy-body mb-3 block text-left md:table-caption">{caption}</caption>
+        <caption className="type-small copy-body mb-3 block text-left md:table-caption md:px-4">
+          {caption}
+        </caption>
         <thead role="rowgroup" className="sr-only md:not-sr-only md:table-header-group">
           <tr role="row" className="md:border-b-2 md:border-brand-200 dark:md:border-brand-800">
             {columns.map((column) => (
@@ -120,7 +149,7 @@ export function DecisionTable({
             <tr
               key={row.goal}
               role="row"
-              className="block rounded-lg border border-brand-100 bg-white dark:border-brand-900/50 dark:bg-gray-900/60 md:table-row md:rounded-none md:border-0 md:border-b md:border-gray-200 md:bg-transparent dark:md:border-gray-800 md:dark:bg-transparent"
+              className="block rounded-2xl border border-brand-100 bg-white shadow-[0_10px_30px_rgba(91,33,182,0.05)] dark:border-brand-900/50 dark:bg-gray-950 md:table-row md:shadow-none md:rounded-none md:border-0 md:border-b md:border-gray-200 md:bg-transparent dark:md:border-gray-800 md:dark:bg-transparent"
             >
               <th
                 role="rowheader"
@@ -169,9 +198,11 @@ export function ArticleTable({
   const mobileLabel =
     "type-caption block font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-300 md:hidden"
   return (
-    <div className="mt-6">
+    <div className="mt-6 md:overflow-hidden md:rounded-2xl md:border md:border-brand-100 md:bg-white md:px-2 md:pb-1 md:pt-4 md:shadow-[0_16px_45px_rgba(91,33,182,0.06)] dark:md:border-brand-900/50 dark:md:bg-gray-950">
       <table role="table" className="block w-full border-collapse text-left md:table">
-        <caption className="type-small copy-body mb-3 block text-left md:table-caption">{caption}</caption>
+        <caption className="type-small copy-body mb-3 block text-left md:table-caption md:px-4">
+          {caption}
+        </caption>
         <thead role="rowgroup" className="sr-only md:not-sr-only md:table-header-group">
           <tr role="row" className="md:border-b-2 md:border-brand-200 dark:md:border-brand-800">
             {columns.map((column) => (
@@ -195,10 +226,10 @@ export function ArticleTable({
               key={rowIndex}
               role="row"
               className={cn(
-                "block rounded-lg border md:table-row md:rounded-none md:border-0 md:border-b",
+                "block rounded-2xl border shadow-[0_10px_30px_rgba(91,33,182,0.05)] md:table-row md:rounded-none md:border-0 md:border-b md:shadow-none",
                 row.total
                   ? "border-brand-300 bg-brand-50/70 dark:border-brand-700 dark:bg-brand-950/30 md:border-t-2 md:border-brand-200 dark:md:border-brand-800"
-                  : "border-brand-100 bg-white dark:border-brand-900/50 dark:bg-gray-900/60 md:border-gray-200 md:bg-transparent dark:md:border-gray-800 md:dark:bg-transparent",
+                  : "border-brand-100 bg-white dark:border-brand-900/50 dark:bg-gray-950 md:border-gray-200 md:bg-transparent dark:md:border-gray-800 md:dark:bg-transparent",
               )}
             >
               {row.cells.map((cell, cellIndex) => {
@@ -253,9 +284,41 @@ export function Blank() {
 
 export function Code({ children }: { children: ReactNode }) {
   return (
-    <code className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[0.9em] text-gray-900 dark:bg-gray-800 dark:text-gray-100">
+    <code className="rounded-md border border-brand-100 bg-brand-50/70 px-1.5 py-0.5 font-mono text-[0.9em] text-brand-900 dark:border-brand-800/50 dark:bg-brand-950/40 dark:text-brand-100">
       {children}
     </code>
+  )
+}
+
+// A code sample, shown exactly as written (whitespace kept). Dark in both themes for contrast, 13px mono on
+// phones, and long lines scroll sideways inside the block rather than wrapping or widening the page. The
+// scrolling <pre> is focusable so keyboard users can scroll it too; the figure is named by its caption.
+export function CodeBlock({
+  code,
+  title,
+  language = "JSX",
+}: {
+  code: string
+  title?: string
+  language?: string
+}) {
+  return (
+    <figure className="relative mt-6 overflow-hidden rounded-2xl border border-gray-800 bg-gray-950 shadow-[0_18px_50px_rgba(76,29,149,0.16)] dark:border-brand-900/60">
+      <span
+        className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-brand-500 to-accent1-500"
+        aria-hidden="true"
+      />
+      <figcaption className="flex min-h-9 items-center justify-between gap-3 border-b border-white/10 px-4 py-1.5 text-xs">
+        <span className="font-medium text-gray-200">{title ?? "Code"}</span>
+        <span className="font-mono font-semibold uppercase tracking-wide text-brand-300">{language}</span>
+      </figcaption>
+      <pre
+        tabIndex={0}
+        className="overflow-x-auto px-4 py-4 font-mono text-[0.8125rem] leading-6 text-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-300 sm:text-sm sm:leading-6"
+      >
+        <code>{code}</code>
+      </pre>
+    </figure>
   )
 }
 
@@ -263,7 +326,7 @@ export type TocItem = { id: string; label: string }
 
 // The sidebar's current-section marker: a brand bar laid over the nav's left rule, plus darker text.
 const sidebarLinkClass =
-  "relative before:absolute before:inset-y-1.5 before:-left-[18px] before:w-0.5 before:rounded-full before:bg-transparent before:transition-colors data-[active]:font-medium data-[active]:text-brand-700 data-[active]:before:bg-brand-600 dark:data-[active]:text-brand-300 dark:data-[active]:before:bg-brand-400 motion-reduce:before:transition-none"
+  "relative before:absolute before:inset-y-1.5 before:-left-[18px] before:w-0.5 before:rounded-full before:bg-transparent before:transition-colors data-[active]:font-semibold data-[active]:text-brand-700 data-[active]:before:bg-gradient-to-b data-[active]:before:from-brand-600 data-[active]:before:to-accent1-600 dark:data-[active]:text-brand-300 dark:data-[active]:before:from-brand-400 dark:data-[active]:before:to-accent1-400 motion-reduce:before:transition-none"
 
 function TocLinks({
   items,
@@ -295,7 +358,17 @@ function TocLinks({
 }
 
 const tocBox =
-  "mb-12 rounded-lg border border-brand-100 bg-brand-50/50 dark:border-brand-900/50 dark:bg-brand-950/20"
+  "mb-12 rounded-2xl border border-brand-100 bg-white/80 shadow-[0_16px_45px_rgba(91,33,182,0.06)] backdrop-blur dark:border-brand-900/50 dark:bg-gray-950/60"
+
+// The homepage eyebrow pill, used as the contents label.
+function TocLabel() {
+  return (
+    <p className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-700 shadow-sm backdrop-blur dark:border-brand-800/50 dark:bg-gray-950/40 dark:text-brand-300">
+      <ListOrdered className="h-3.5 w-3.5" aria-hidden="true" />
+      On this page
+    </p>
+  )
+}
 
 // "sidebar": a plain list in the sticky left column from xl (see ArticleLayout) that highlights the section
 // being read. "panel": an open
@@ -315,7 +388,7 @@ export function TableOfContents({
         aria-label="Table of contents"
         className="border-l-2 border-brand-100 pl-4 dark:border-brand-900/60"
       >
-        <p className="type-label text-brand-700 dark:text-brand-300">On this page</p>
+        <TocLabel />
         <TocLinks items={items} sidebar />
         <TocScrollSpy navId="toc-sidebar" ids={items.map((item) => item.id)} />
       </nav>
@@ -324,21 +397,21 @@ export function TableOfContents({
   if (variant === "panel") {
     return (
       <nav aria-label="Table of contents" className={cn(tocBox, "px-6 py-5")}>
-        <p className="type-label text-brand-700 dark:text-brand-300">On this page</p>
+        <TocLabel />
         <TocLinks items={items} columns />
       </nav>
     )
   }
   return (
     <details className={cn(tocBox, "group")}>
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-2 text-sm font-semibold text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:text-white [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-5 py-2 text-sm font-semibold text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:text-white [&::-webkit-details-marker]:hidden">
         On this page
         <ChevronDown
           className="h-4 w-4 flex-none text-brand-600 transition-transform group-open:rotate-180 motion-reduce:transition-none dark:text-brand-300"
           aria-hidden="true"
         />
       </summary>
-      <nav aria-label="Table of contents" className="px-4 pb-3">
+      <nav aria-label="Table of contents" className="px-5 pb-3">
         <TocLinks items={items} />
       </nav>
     </details>

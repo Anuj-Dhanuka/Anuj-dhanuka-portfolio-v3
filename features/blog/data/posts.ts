@@ -2,13 +2,16 @@
 // component in features/blog/articles/; these records feed the listing page, metadata, JSON-LD and sitemap.
 //
 // Dates are content dates shown to readers, never build or request time. `published` is the day each article
-// was implemented locally (4 and 6 December 2026); move both dates to the real release day if it ships later,
+// was implemented locally (4 and 6 December 2026; the React guide was released 7 December 2026); move both dates to the real release day if it ships later,
 // and change `lastModified` only after a substantive revision. A "pricing checked" date inside an article is a
 // separate fact-review date, never the publication date.
 export type BlogPost = {
   slug: string
   // The visible H1 and the BlogPosting headline.
   headline: string
+  // The phrase of the headline shown in the hero gradient, like the homepage and hire-page H1s (owner request,
+  // 7 December 2026). Must appear in the headline exactly once; the heading's words never change.
+  headlineAccent: string
   // Short breadcrumb label.
   breadcrumb: string
   // <title>; the root layout has no title template, so it is used exactly as written.
@@ -31,6 +34,7 @@ export type BlogQuickContact = { prompt: string; whatsappMessage: string }
 export const customizeShopifyProductPagePost = {
   slug: "customize-shopify-product-page",
   headline: "How to Customize a Shopify Product Page",
+  headlineAccent: "Shopify Product Page",
   breadcrumb: "Shopify Product Page Guide",
   seoTitle: "How to Customize a Shopify Product Page: Editor, Liquid or App?",
   description:
@@ -57,6 +61,7 @@ export const customizeShopifyProductPagePost = {
 export const shopifyWebsiteCostIndiaPost = {
   slug: "shopify-website-cost-india",
   headline: "Shopify Website Cost in India: Plans, Development and Real Running Costs",
+  headlineAccent: "Real Running Costs",
   breadcrumb: "Shopify Website Cost Guide",
   seoTitle: "Shopify Website Cost in India: Plans & Build Fees | Anuj Dhanuka",
   description:
@@ -76,19 +81,48 @@ export const shopifyWebsiteCostIndiaPost = {
   },
 } as const satisfies BlogPost
 
+// The React interview guide of 6 December 2026: educational, with the React developer page as its restrained
+// hiring path. No traffic, virality or hiring-outcome claims.
+export const reactInterviewQuestionsPost = {
+  slug: "react-interview-questions-coding-challenges",
+  headline: "React Interview Questions and Coding Challenges: Practical Answers for Frontend Developers",
+  headlineAccent: "Coding Challenges",
+  breadcrumb: "React Interview Guide",
+  seoTitle: "React Interview Questions & Coding Challenges | Anuj Dhanuka",
+  description:
+    "Prepare for React interviews with clear answers on state, Hooks, effects, keys and performance, plus practical coding tasks with working solutions.",
+  excerpt:
+    "Clear answers to common React interview questions on state, Hooks, effects, keys and performance, then two coding challenges with working solutions: a searchable task list and keyboard-accessible tabs.",
+  category: "React development",
+  published: "2026-12-07",
+  lastModified: "2026-12-07",
+  readingMinutes: 13,
+  imageAlt:
+    "React interview guide: state, Hooks, effects, keys and performance, with two coding challenges, a searchable task list and keyboard-accessible tabs.",
+  quickContact: {
+    prompt: "Need help with a React project? Ask me, it’s free.",
+    whatsappMessage:
+      "Hi Anuj, I read your guide on React interview questions and would like to discuss a React project.",
+  },
+} as const satisfies BlogPost
+
 // Newest first.
-export const blogPosts: readonly BlogPost[] = [shopifyWebsiteCostIndiaPost, customizeShopifyProductPagePost]
+export const blogPosts: readonly BlogPost[] = [
+  reactInterviewQuestionsPost,
+  shopifyWebsiteCostIndiaPost,
+  customizeShopifyProductPagePost,
+]
 
 export const blogIndex = {
   path: "/blog",
-  title: "Blog: Shopify and Web Development Guides | Anuj Dhanuka",
+  title: "Blog: React, Frontend and Shopify Development Guides | Anuj Dhanuka",
   description:
-    "Practical guides by Anuj Dhanuka on Shopify and web development decisions, from customizing a product page to budgeting a Shopify store in India.",
+    "Practical guides by Anuj Dhanuka on React, frontend and Shopify development, from React interview questions and coding challenges to customizing and budgeting a Shopify store.",
   // Changes when a post is added to or removed from the listing.
-  lastModified: "2026-12-06",
+  lastModified: "2026-12-07",
   quickContact: {
-    prompt: "Got a store question? Ask me, it’s free.",
-    whatsappMessage: "Hi Anuj, I found your blog and have a question about my store or website.",
+    prompt: "Got a development question? Ask me, it’s free.",
+    whatsappMessage: "Hi Anuj, I found your blog and have a question about my project.",
   },
 } as const satisfies { quickContact: BlogQuickContact } & Record<string, unknown>
 

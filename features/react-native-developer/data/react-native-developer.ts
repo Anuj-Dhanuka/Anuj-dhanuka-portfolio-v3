@@ -31,7 +31,7 @@ export const reactNativeDeveloperPage = {
     "Hire Anuj Dhanuka, a React Native developer in India, for full-time roles or freelance projects. Explore mobile app work at ChefKart and the QuizWar project.",
   // Implemented 21 November 2026; update both dates if the page is first deployed on a later day.
   published: "2026-11-21",
-  lastModified: "2026-12-03",
+  lastModified: "2026-12-07",
 } as const satisfies HirePageMeta
 
 export const reactNativeDeveloperImageAlt =

@@ -27,7 +27,7 @@ export const reactDeveloperPage = {
     "Hire Anuj Dhanuka, a React developer in India, for full-time roles or freelance projects. Explore React and Next.js work, dashboards and frontend experience.",
   published: "2026-11-20",
   // 21 Nov 2026: section-by-section redesign (selected work, capabilities, paths, process, technologies, FAQ).
-  lastModified: "2026-12-03",
+  lastModified: "2026-12-07",
 } as const satisfies HirePageMeta
 
 // Each button preselects its enquiry type on the Contact page; the visitor can still change it.

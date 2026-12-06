@@ -10,7 +10,7 @@ export const chefkartPage = {
   path: "/experience/chefkart",
   published: "2026-11-03",
   // 3 December 2026: the Visakhapatnam location in the FAQ and the team recommendation after "My role".
-  lastModified: "2026-12-03",
+  lastModified: "2026-12-07",
   // Under ~60 characters with the stack recruiters search for; descriptions stay under ~160.
   title: "ChefKart Case Study: React Native & Next.js | Anuj Dhanuka",
   description:

@@ -472,3 +472,40 @@
     overflow-x: clip;
   }
 }
+
+/* Blog articles: section headings fade up and their gradient rule grows as they scroll into view, the
+   homepage's entrance feel without JavaScript. Scroll-driven CSS only: browsers without view timelines, and
+   visitors who prefer reduced motion, simply see the finished state, so no text is ever hidden. */
+@keyframes article-heading-in {
+  from {
+    opacity: 0.25;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes article-rule-in {
+  from {
+    transform: scaleX(0.2);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .article-heading {
+      animation: article-heading-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .article-rule {
+      transform-origin: left;
+      animation: article-rule-in linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 25%;
+    }
+  }
+}
