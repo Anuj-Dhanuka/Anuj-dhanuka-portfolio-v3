@@ -65,6 +65,7 @@ export function HireHero({
               {hero.title} <span className="hero-gradient-text">{hero.titleAccent}</span>
             </h1>
             <p className="type-lead mt-6 max-w-2xl copy-inverse-body">{hero.intro}</p>
+            {hero.introMore && <p className="type-lead mt-4 max-w-2xl copy-inverse-body">{hero.introMore}</p>}
 
             {/* Enquiry buttons sit directly under the intro (owner request, 3 December 2026); the facts follow. */}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

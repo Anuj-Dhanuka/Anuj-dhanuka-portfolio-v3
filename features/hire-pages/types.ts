@@ -70,6 +70,8 @@ export type HireHeroContent = {
   titleAccent: string
   // One paragraph so both enquiry buttons reach the first phone screen.
   intro: string
+  // Optional second paragraph before the buttons (/shopify-developer, owner's revised brief of 7 December 2026).
+  introMore?: string
   facts: readonly HireFact[]
   fullTimeLabel: string
   freelanceLabel: string
@@ -84,6 +86,8 @@ export type EngagementLink = {
   pdf?: boolean
   // Shorter visible text on phones so a row of links fits; screen readers still hear the full label.
   shortLabel?: string
+  // Analytics id when the label changes but the existing cta_clicked identity must stay (default: label slug).
+  cta?: string
 }
 
 export type CapabilityIcon =
@@ -142,14 +146,18 @@ export type WorkItem = {
     | "Independent family-business website"
     | "Direct-client project"
     | "Freelance contribution"
+    | "Freelance contribution to an existing store"
   // In-page target for hero facts (rendered as the article id, e.g. "phoolkalaa-work").
   anchor?: string
   // Role and dates where they add information; omitted when the summary already says it.
   meta?: string
   title: string
   summary: string
-  // Three scannable highlights; the full detail lives in each case study.
+  // Three scannable highlights; the full detail lives in each case study. May be empty when `list` is used.
   highlights: readonly { label: string; text: string }[]
+  // Optional plain checklist after the highlights (e.g. the areas of a contribution), then a closing note.
+  list?: readonly string[]
+  note?: string
   stack: readonly string[]
   visual: WorkVisual
   // Employer work links to its case study. A published project reuses the site-wide project buttons
@@ -158,7 +166,8 @@ export type WorkItem = {
   project?: Project
   // A live site that has no project record or case study (client storefronts): one tracked "View Live
   // Project" button reporting project_viewed with this id.
-  liveSite?: { id: string; title: string; href: string }
+  // `label` replaces the default "View Live Project" button text (the analytics event is unchanged).
+  liveSite?: { id: string; title: string; href: string; label?: string }
 }
 
 export type Engagement = {
@@ -255,6 +264,8 @@ export type HirePageSections = {
     // Shorter phone text for the line button (used when it shares a row with the comparison links).
     ctaShortLabel?: string
     items: readonly Capability[]
+    // Two cards per row from lg instead of four, for longer card text.
+    columns?: 2
     // Optional comparison after the cards, inside the same section (service page platform choice): a
     // row-by-row table, or a compact description of each option. Use one, not both.
     comparison?: OptionComparison
@@ -267,7 +278,7 @@ export type HirePageSections = {
     id?: string
     label?: string
     title?: string
-    intro: string
+    intro?: string
     // Omitted, the section ends without its line button.
     ctaLabel?: string
     steps: readonly { title: string; body: string }[]
@@ -281,4 +292,9 @@ export type HirePageSections = {
     note?: string
   }
   freelanceContactHref: string
+  // Page-specific order (all optional; omitted, the approved default order is used): the process before the
+  // ways to work, and the team recommendation after the ways to work (next to the full-time path) instead of
+  // after Selected work, with its own eyebrow.
+  approachBeforeEngagement?: boolean
+  recommendation?: { afterEngagement?: boolean; eyebrow?: string }
 }

@@ -72,7 +72,7 @@ export function hireWhatsappHref(pathname: string | null): string | null {
   if (!pathname || !isHirePath(pathname)) return null
   const page = hirePages.find((entry) => entry.href === pathname)
   const message = page
-    ? `Hi Anuj, I found your ${page.label} page and would like to discuss working with you.`
+    ? `Hi Anuj, I found your ${page.messageName ?? page.label} page and would like to discuss working with you.`
     : "Hi Anuj, I found your Hire Me page and would like to discuss working with you."
   return whatsappLink(message)
 }

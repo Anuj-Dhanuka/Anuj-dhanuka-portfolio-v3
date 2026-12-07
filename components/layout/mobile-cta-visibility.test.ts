@@ -91,6 +91,10 @@ describe("hire-page WhatsApp message", () => {
       "Hi Anuj, I found your React Developer for Hire page and would like to discuss working with you.",
     )
     expect(message("/figma-to-website")).toContain("Figma to Website Development Services page")
+    // A long H1 uses the registry's shorter message name.
+    expect(message("/shopify-developer")).toBe(
+      "Hi Anuj, I found your Shopify developer page and would like to discuss working with you.",
+    )
     expect(message("/hire")).toBe(
       "Hi Anuj, I found your Hire Me page and would like to discuss working with you.",
     )

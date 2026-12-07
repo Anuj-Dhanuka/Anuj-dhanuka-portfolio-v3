@@ -151,7 +151,7 @@ function TextLink({ link, section }: { link: EngagementLink; section?: string })
     <LinkButton
       href={link.href}
       variant="line"
-      data-cta={ctaSlug(link.label)}
+      data-cta={link.cta ?? ctaSlug(link.label)}
       data-cta-section={section}
       {...(link.download ? { download: true } : {})}
       {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -293,19 +293,36 @@ function FeaturedWork({ item, index }: { item: WorkItem; index: number }) {
 
         <div className="min-w-0 [grid-area:body] lg:self-start">
           <p className="type-body copy-body lg:mt-4">{item.summary}</p>
-          <ul className="mt-4 space-y-2.5">
-            {item.highlights.map((highlight) => (
-              <li key={highlight.label} className="type-small flex gap-3 copy-body">
-                <Check
-                  className="mt-1 h-4 w-4 flex-none text-brand-600 dark:text-brand-300"
-                  aria-hidden="true"
-                />
-                <span>
-                  <strong className="font-semibold copy-heading">{highlight.label}:</strong> {highlight.text}
-                </span>
-              </li>
-            ))}
-          </ul>
+          {item.highlights.length > 0 && (
+            <ul className="mt-4 space-y-2.5">
+              {item.highlights.map((highlight) => (
+                <li key={highlight.label} className="type-small flex gap-3 copy-body">
+                  <Check
+                    className="mt-1 h-4 w-4 flex-none text-brand-600 dark:text-brand-300"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <strong className="font-semibold copy-heading">{highlight.label}:</strong>{" "}
+                    {highlight.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {item.list && (
+            <ul className="mt-4 space-y-2.5">
+              {item.list.map((entry) => (
+                <li key={entry} className="type-small flex gap-3 copy-body">
+                  <Check
+                    className="mt-1 h-4 w-4 flex-none text-brand-600 dark:text-brand-300"
+                    aria-hidden="true"
+                  />
+                  <span>{entry}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {item.note && <p className="type-small mt-4 copy-body">{item.note}</p>}
           <p className="type-caption mt-4 font-semibold text-brand-700 dark:text-brand-300">
             <span className="sr-only">Built with </span>
             {item.stack.join(" · ")}
@@ -335,7 +352,7 @@ function FeaturedWork({ item, index }: { item: WorkItem; index: number }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View Live Project
+                  {item.liveSite.label ?? "View Live Project"}
                   <ExternalLink className="h-4 w-4" />
                 </TrackedLink>
               </Button>
@@ -435,7 +452,12 @@ function Capabilities({
           icon={Layers}
         />
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-4 lg:gap-5">
+        <ul
+          className={cn(
+            "mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 lg:gap-5",
+            capabilities.columns === 2 ? "lg:grid-cols-2" : "lg:grid-cols-4",
+          )}
+        >
           {capabilities.items.map(({ title, body, icon, link }, index) => {
             const Icon = capabilityIcons[icon]
             return (
@@ -1293,6 +1315,10 @@ function Technologies({ technologies }: { technologies: HirePageSections["techno
 
 // Everything between a hire page's hero and its FAQ, in the approved order.
 export function HirePageSectionsView({ sections }: { sections: HirePageSections }) {
+  const recommendationLate = Boolean(sections.recommendation?.afterEngagement)
+  const approach = (
+    <Approach approach={sections.approach} freelanceContactHref={sections.freelanceContactHref} />
+  )
   return (
     <>
       {/* Hidden on phones, where the page reads straight down; shown from sm up. */}
@@ -1300,8 +1326,9 @@ export function HirePageSectionsView({ sections }: { sections: HirePageSections 
         <PageSectionNav items={sections.nav} ariaLabel={sections.navLabel} />
       </div>
       <SelectedWork work={sections.work} />
-      {/* The team recommendation follows the evidence on every hire page (owner request, 3 December 2026). */}
-      <Recommendation placement="hire" />
+      {/* The team recommendation follows the evidence on every hire page (owner request, 3 December 2026);
+          /shopify-developer moves it beside the full-time path (owner's revised brief, 7 December 2026). */}
+      {!recommendationLate && <Recommendation placement="hire" eyebrow={sections.recommendation?.eyebrow} />}
       <Capabilities
         capabilities={sections.capabilities}
         freelanceContactHref={sections.freelanceContactHref}
@@ -1315,8 +1342,10 @@ export function HirePageSectionsView({ sections }: { sections: HirePageSections 
         />
       )}
       {sections.designDetails && <DesignDetails details={sections.designDetails} />}
+      {sections.approachBeforeEngagement && approach}
       <WorkWithMe engagement={sections.engagement} />
-      <Approach approach={sections.approach} freelanceContactHref={sections.freelanceContactHref} />
+      {recommendationLate && <Recommendation placement="hire" eyebrow={sections.recommendation?.eyebrow} />}
+      {!sections.approachBeforeEngagement && approach}
       <Technologies technologies={sections.technologies} />
     </>
   )
