@@ -126,6 +126,9 @@ describe("blog quick contact", () => {
     expect(message("/blog/react-interview-questions-coding-challenges")).toBe(
       "Hi Anuj, I read your guide on React interview questions and would like to discuss a React project.",
     )
+    expect(message("/blog/website-development-cost-india")).toBe(
+      "Hi Anuj, I read your guide on website development costs in India and would like to discuss my website brief.",
+    )
     expect(blogQuickContact("/blog/react-interview-questions-coding-challenges")?.prompt).toBe(
       "Need help with a React project? Ask me, it’s free.",
     )
@@ -137,6 +140,7 @@ describe("blog quick contact", () => {
       "/blog/customize-shopify-product-page",
       "/blog/shopify-website-cost-india",
       "/blog/react-interview-questions-coding-challenges",
+      "/blog/website-development-cost-india",
     ]) {
       const prompt = blogQuickContact(path)!.prompt
       expect(prompt).toMatch(/Ask me, it’s free\.$/)

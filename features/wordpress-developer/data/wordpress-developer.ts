@@ -364,6 +364,7 @@ export const wordpressDeveloperFaqs: readonly FaqItem[] = [
     question: "How much does a WordPress website cost, and how long does it take?",
     answer:
       "Cost and timing depend on the page count, design work, content readiness, theme, forms and required features. Send your brief or current website, budget range and target date so we can agree the scope. Domain, hosting and paid theme or plugin licences should be identified separately.",
+    links: [{ label: "Website development cost guide", href: "/blog/website-development-cost-india" }],
   },
   {
     question: "Do I need Elementor Pro or a premium theme?",

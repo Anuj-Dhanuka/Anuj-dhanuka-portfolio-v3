@@ -193,14 +193,14 @@ describe("React interview article", () => {
     }
   })
 
-  it("is listed first on the blog, which now covers React and frontend as well as Shopify", () => {
-    expect(blogPosts[0]).toBe(post)
+  it("is listed on the blog, which now covers React and frontend as well as Shopify", () => {
+    expect(blogPosts).toContain(post)
     expect(blogIndex.title).toMatch(/React.*Frontend.*Shopify/)
     expect(blogIndex.description).toMatch(/React/)
     expect(blogIndex.quickContact.whatsappMessage).not.toMatch(/store/i)
     const listed = blogIndexJsonLd()["@graph"].find((node) => node["@type"] === "Blog") as {
       blogPost: { url: string }[]
     }
-    expect(listed.blogPost[0].url).toBe(blogPostUrl(post))
+    expect(listed.blogPost.map((entry) => entry.url)).toContain(blogPostUrl(post))
   })
 })

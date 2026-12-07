@@ -2,7 +2,8 @@
 // component in features/blog/articles/; these records feed the listing page, metadata, JSON-LD and sitemap.
 //
 // Dates are content dates shown to readers, never build or request time. `published` is the day each article
-// was implemented locally (4 and 6 December 2026; the React guide was released 7 December 2026); move both dates to the real release day if it ships later,
+// was implemented locally (4 and 6 December 2026; the React guide was released 7 December 2026, and the
+// website cost guide was implemented the same day); move both dates to the real release day if it ships later,
 // and change `lastModified` only after a substantive revision. A "pricing checked" date inside an article is a
 // separate fact-review date, never the publication date.
 export type BlogPost = {
@@ -106,8 +107,36 @@ export const reactInterviewQuestionsPost = {
   },
 } as const satisfies BlogPost
 
+// The general website development cost guide of 7 December 2026, for Indian business owners comparing
+// quotes. Distinct from the Shopify cost guide (which it links for stores). Provider prices in the body are
+// those providers' own published offers, never a market average or Anuj's rate; Rekha Maa Ki Rasoi appears
+// as an independent family-business project with no budget or outcome.
+export const websiteDevelopmentCostIndiaPost = {
+  slug: "website-development-cost-india",
+  headline: "Website Development Cost in India: A Practical 2026 Budget Guide",
+  headlineAccent: "2026 Budget Guide",
+  breadcrumb: "Website Cost Guide",
+  seoTitle: "Website Development Cost in India (2026): Full Budget Guide",
+  description:
+    "See realistic website development costs in India, what changes a quote, yearly domain and hosting costs, and a worksheet to compare proposals.",
+  excerpt:
+    "What a business website in India costs to build and to keep running: published price examples, what a quote should cover, domain, hosting and maintenance costs, and a worksheet to compare proposals fairly.",
+  category: "Website development",
+  published: "2026-12-07",
+  lastModified: "2026-12-07",
+  readingMinutes: 11,
+  imageAlt:
+    "Website development cost guide: design and build, domain, hosting, licences, maintenance and launch tasks as separate lines of a year-one budget.",
+  quickContact: {
+    prompt: "Planning a website? Ask me, it’s free.",
+    whatsappMessage:
+      "Hi Anuj, I read your guide on website development costs in India and would like to discuss my website brief.",
+  },
+} as const satisfies BlogPost
+
 // Newest first.
 export const blogPosts: readonly BlogPost[] = [
+  websiteDevelopmentCostIndiaPost,
   reactInterviewQuestionsPost,
   shopifyWebsiteCostIndiaPost,
   customizeShopifyProductPagePost,
@@ -117,7 +146,7 @@ export const blogIndex = {
   path: "/blog",
   title: "Blog: React, Frontend and Shopify Development Guides | Anuj Dhanuka",
   description:
-    "Practical guides by Anuj Dhanuka on React, frontend and Shopify development, from React interview questions and coding challenges to customizing and budgeting a Shopify store.",
+    "Practical guides by Anuj Dhanuka on React, frontend and Shopify development, from React interview questions and website development costs to customizing and budgeting a Shopify store.",
   // Changes when a post is added to or removed from the listing.
   lastModified: "2026-12-07",
   quickContact: {

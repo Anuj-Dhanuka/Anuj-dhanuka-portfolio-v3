@@ -329,6 +329,7 @@ export const websiteRedesignFaqs: readonly FaqItem[] = [
     question: "How much does a website redesign cost?",
     answer:
       "The price depends on the current site, number of pages, content work, design detail, implementation platform and whether URLs or systems must change. Send your website, the pages in scope, a preferred timeline and budget range so we can discuss a defined project. I do not publish a fixed price for an undefined redesign.",
+    links: [{ label: "Website development cost guide", href: "/blog/website-development-cost-india" }],
   },
   {
     question: "How long does it take?",
