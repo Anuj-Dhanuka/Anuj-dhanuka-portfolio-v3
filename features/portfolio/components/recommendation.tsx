@@ -29,7 +29,14 @@ function withHighlights(text: string) {
 // Server component, no scroll-reveal: the quote is in the initial HTML. Mobile order: header, quote, links;
 // desktop puts the quote on the right. Only the links differ by page (see the data module): with an internal
 // primary link, the original recommendation is the secondary link; without one, it is the primary button.
-export function Recommendation({ placement = "home" }: { placement?: RecommendationPlacement }) {
+export function Recommendation({
+  placement = "home",
+  eyebrow,
+}: {
+  placement?: RecommendationPlacement
+  // Optional eyebrow override, e.g. "ChefKart team recommendation" where the page is not about ChefKart.
+  eyebrow?: string
+}) {
   const { headingId, primary } = recommendationPlacements[placement]
   return (
     <section
@@ -44,7 +51,7 @@ export function Recommendation({ placement = "home" }: { placement?: Recommendat
           <div className="lg:col-span-5 lg:row-start-1 lg:self-end">
             <p className="type-badge inline-flex items-center gap-2 rounded-full border border-brand-400/25 bg-brand-950/60 px-3 py-1 font-medium uppercase tracking-[0.14em] text-brand-200">
               <span className="h-2 w-2 rounded-full bg-brand-300" aria-hidden="true" />
-              {rec.eyebrow}
+              {eyebrow ?? rec.eyebrow}
             </p>
             <h2 id={headingId} className="type-section mt-5 text-white">
               {withHighlights(rec.title)}

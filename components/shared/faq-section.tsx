@@ -161,10 +161,17 @@ export function FaqSection({
                             <li key={link.href}>
                               <Link
                                 href={link.href}
+                                // An external reference (e.g. platform documentation) opens in a new tab.
+                                {...(link.href.startsWith("http")
+                                  ? { target: "_blank", rel: "noopener noreferrer" }
+                                  : {})}
                                 className="inline-flex min-h-11 items-center gap-1 font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-700 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:text-brand-300 dark:decoration-brand-700 dark:hover:decoration-brand-300"
                               >
                                 {link.label}
                                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                                {link.href.startsWith("http") && (
+                                  <span className="sr-only"> (opens in a new tab)</span>
+                                )}
                               </Link>
                             </li>
                           ))}

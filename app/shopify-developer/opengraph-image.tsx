@@ -8,8 +8,8 @@ export const contentType = "image/png"
 export default function ShopifyDeveloperImage() {
   return hireOgImage({
     kicker: "ANUJ DHANUKA",
-    title: "Shopify Developer for Hire",
-    subtitle: "Full-time roles · Freelance projects",
+    title: "Hire a Shopify Developer",
+    subtitle: "Store development · Theme customization · Custom Liquid",
     path: "/shopify-developer",
     footerName: false,
   })

@@ -9,7 +9,6 @@ import {
   fullTimeContactHref,
   shopifyDeveloperClosing,
   shopifyDeveloperContent,
-  shopifyDeveloperFaqIntro,
   shopifyDeveloperFaqTitle,
   shopifyDeveloperFaqs,
   shopifyDeveloperHero,
@@ -32,17 +31,18 @@ export default function ShopifyDeveloperPage() {
           hero={shopifyDeveloperHero}
           fullTimeHref={fullTimeContactHref}
           freelanceHref={freelanceContactHref}
+          primary="freelance"
         />
         <HirePageSectionsView sections={shopifyDeveloperContent} />
         <HirePageClosing
           faqs={shopifyDeveloperFaqs}
           faqTitle={shopifyDeveloperFaqTitle}
-          faqIntro={shopifyDeveloperFaqIntro}
           closing={shopifyDeveloperClosing}
           fullTimeHref={fullTimeContactHref}
           freelanceHref={freelanceContactHref}
           fullTimeLabel={shopifyDeveloperHero.fullTimeLabel}
           freelanceLabel={shopifyDeveloperHero.freelanceLabel}
+          primary="freelance"
         />
       </main>
     </div>

@@ -22,7 +22,7 @@ export function HirePageClosing({
   primary = "full-time",
 }: {
   faqs: readonly FaqItem[]
-  faqIntro: string
+  faqIntro?: string
   faqTitle?: string
   // In-page anchor for the FAQ section (FaqSection's default is "faq").
   faqId?: string

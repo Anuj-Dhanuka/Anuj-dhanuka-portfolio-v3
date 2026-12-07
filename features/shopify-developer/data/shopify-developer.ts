@@ -12,34 +12,36 @@ import type {
   WorkItem,
 } from "@/features/hire-pages/types"
 
-// Hire-intent page for Shopify storefront development, Liquid/theme customisation, product interactions,
-// collection and product-page presentation and scoped storefront redesign: one page for full-time roles and
-// freelance projects. Copy is the owner's research-revised brief of 21 November 2026.
+// Hire-intent page for Shopify store development, theme customization, custom Liquid features and product-page
+// work. Copy is the owner's revised brief of 7 December 2026 (replacing the 21 November 2026 brief): it leads
+// with the project enquiry (primary="freelance") and the two real projects, and keeps the full-time path as
+// the secondary enquiry. Same route; no other Shopify page.
 //
 // Evidence boundaries (owner statements, not an independent code audit):
 // - PhoolKalaa: Shopify website developed end to end for a DIRECT client. Never infer a theme built from
 //   scratch, custom checkout, particular apps/integrations, a Liquid scope or sales/conversion results.
-// - Phoria Jewellery: a FREELANCE engagement, NOT a direct client (intermediary unnamed). Anuj wrote Liquid for
-//   six contributions: combo/ring-stack products, letter-charm selection, sticky product bar, collection
-//   layouts/cards/banners, the "Layer Up" carousel and product-page layouts/details. Never a complete store
-//   built by Anuj, and Liquid alone does not run browser interactions.
+// - Phoria Jewellery: a FREELANCE contribution to an existing store, NOT a direct client (intermediary
+//   unnamed). Anuj wrote custom Liquid for six areas: combo/ring-stack products, letter-charm choices, sticky
+//   product bar, collection layouts/cards/banners, the "Layer Up" carousel and product-page layouts/details.
+//   Never a complete or end-to-end Phoria build, and Liquid alone does not run browser interactions.
 // - Neither project is PPCROY work. Neither store's product reviews are testimonials about Anuj.
 // - No certification, Partner status, Plus, custom apps, checkout extensions, migrations, ERP, headless/
-//   Hydrogen, client counts, years, rates, delivery dates or measured results. Availability from
-//   config/site.ts applies to full-time roles only.
+//   Hydrogen, client counts, years, rates, delivery dates, speed gains or measured results. Availability from
+//   config/site.ts applies to full-time roles only. The ChefKart recommendation is labelled a ChefKart team
+//   recommendation, never a Shopify client testimonial.
 export const shopifyDeveloperPage = {
   path: "/shopify-developer",
   breadcrumb: "Shopify Developer",
-  title: "Shopify Developer for Hire | Anuj Dhanuka",
+  title: "Hire a Shopify Developer | Stores & Liquid | Anuj Dhanuka",
   description:
-    "Hire Anuj Dhanuka, a Shopify developer in India, for store development, theme customization and Liquid features. Explore PhoolKalaa and Phoria Jewellery.",
-  // Implemented 21 November 2026; update both dates (and the sitemap follows) if first deployed later.
+    "Hire Anuj Dhanuka for Shopify store development, theme customization and custom Liquid features. See his PhoolKalaa build and Phoria Jewellery work.",
   published: "2026-11-21",
+  // The revised content of 7 December 2026; move to the real release day if it ships later.
   lastModified: "2026-12-07",
 } as const satisfies HirePageMeta
 
 export const shopifyDeveloperImageAlt =
-  "Anuj Dhanuka, Shopify developer for storefront development and Liquid customization."
+  "Anuj Dhanuka, Shopify developer for store development, theme customization and custom Liquid."
 
 // Each button preselects its enquiry type on the Contact page; the visitor can still change it.
 export const fullTimeContactHref = contactHref("full-time", "shopify-developer")
@@ -49,28 +51,38 @@ export const workSectionId = "selected-shopify-work"
 export const phoolkalaaUrl = "https://phoolkalaa.in/"
 export const phoriaUrl = "https://www.phoriajewellery.com/"
 
+export const productPageGuidePath = "/blog/customize-shopify-product-page"
+export const costGuidePath = "/blog/shopify-website-cost-india"
+export const themeArchitectureUrl = "https://shopify.dev/docs/storefronts/themes/architecture"
+
+// "At a glance": the work link, both projects and the location. The site-wide location keeps its full form
+// elsewhere; the brief's shorter wording is used here.
 export const heroFacts: readonly HireFact[] = [
-  { label: site.location },
-  { label: "PhoolKalaa: End-to-end store build", href: "#phoolkalaa-work" },
-  { label: "Phoria: Custom Liquid features", href: "#phoria-work" },
+  { label: "See my Shopify work", href: `#${workSectionId}` },
+  { label: "Direct-client store build: PhoolKalaa", href: "#phoolkalaa-work" },
+  { label: "Custom Liquid and product features: Phoria Jewellery", href: "#phoria-work" },
+  { label: "Based in Visakhapatnam, India" },
 ]
 
 export const shopifyDeveloperHero = {
-  eyebrow: "Full-time roles · Freelance projects",
-  title: "Shopify Developer",
-  titleAccent: "for Hire",
+  eyebrow: "Shopify storefronts · Theme customization · Custom Liquid",
+  title: "Hire a Shopify Developer",
+  titleAccent: "for Your Store",
   intro:
-    "I’m Anuj Dhanuka, a Shopify developer in India. I build online stores and customize Shopify themes with Liquid. My work includes PhoolKalaa’s end-to-end storefront and custom product features for Phoria Jewellery. Hire me for a defined Shopify project or discuss a full-time role.",
+    "I’m Anuj Dhanuka, a Shopify developer based in Visakhapatnam, India. I build Shopify websites and customize existing themes when a standard layout cannot present a product or brand well. I developed the PhoolKalaa store end to end for a direct client and contributed custom Liquid features to Phoria Jewellery through a freelance engagement.",
+  introMore:
+    "If you have a new-store brief, a product-page idea or a specific part of your theme to improve, tell me what you need. I’m open to remote project enquiries from India and other countries.",
   facts: heroFacts,
   fullTimeLabel: "Discuss a full-time role",
-  freelanceLabel: "Discuss a Shopify project",
+  freelanceLabel: "Discuss your Shopify project",
 } as const satisfies HireHeroContent
 
+// In page order (process before the ways to work on this page).
 export const shopifyDeveloperSections = [
   { href: `#${workSectionId}`, label: "Selected work" },
   { href: "#capabilities", label: "Services" },
-  { href: "#work-with-me", label: "Ways to work" },
-  { href: "#approach", label: "Approach" },
+  { href: "#approach", label: "How a project starts" },
+  { href: "#work-with-me", label: "Work with me" },
   { href: "#faq", label: "Questions" },
 ] as const satisfies HirePageSections["nav"]
 
@@ -81,18 +93,13 @@ export const selectedWork: readonly WorkItem[] = [
     id: "phoolkalaa",
     anchor: "phoolkalaa-work",
     kind: "Direct-client project",
-    title: "PhoolKalaa, an end-to-end Shopify website",
+    title: "PhoolKalaa: Shopify website developed end to end",
     summary:
-      "I developed PhoolKalaa’s Shopify website end to end for a direct client. The floral-candle storefront brings together the brand’s story, product collection and shopping pages.",
+      "I developed PhoolKalaa’s Shopify website end to end for a direct client. The storefront brings the floral-candle products, collection browsing and brand story together in one shopping experience.",
     highlights: [
-      { label: "End-to-end delivery", text: "Developed the Shopify website for the client." },
       {
-        label: "Product presentation",
-        text: "Built the storefront around the brand’s handcrafted floral candles.",
-      },
-      {
-        label: "Website structure",
-        text: "Brought product browsing and brand content together in one store.",
+        label: "My scope",
+        text: "End-to-end Shopify website development for the client, including the storefront structure and presentation of its products and brand content.",
       },
     ],
     stack: ["Shopify"],
@@ -106,29 +113,30 @@ export const selectedWork: readonly WorkItem[] = [
       live: true,
       caption: "End-to-end Shopify website development for a direct client.",
     },
-    liveSite: { id: "phoolkalaa", title: "PhoolKalaa", href: phoolkalaaUrl },
+    liveSite: {
+      id: "phoolkalaa",
+      title: "PhoolKalaa",
+      href: phoolkalaaUrl,
+      label: "View the PhoolKalaa store",
+    },
   },
   {
     id: "phoria",
     anchor: "phoria-work",
-    kind: "Freelance contribution",
-    title: "Phoria Jewellery, Liquid development and storefront redesign",
+    kind: "Freelance contribution to an existing store",
+    title: "Phoria Jewellery: custom Liquid and storefront features",
     summary:
-      "I wrote custom Liquid code for product features and redesign work on Phoria Jewellery’s existing Shopify store. I delivered these contributions through a freelance engagement; Phoria was not my direct client.",
-    highlights: [
-      {
-        label: "Product selection",
-        text: "Combo/ring-stack products and letter-charm choices with coordinated product titles, images and price updates.",
-      },
-      {
-        label: "Product-page experience",
-        text: "A sticky product bar, revised page layouts and product-details sections.",
-      },
-      {
-        label: "Storefront browsing",
-        text: "Collection layouts, product cards, banners and the “Layer Up” related-products carousel.",
-      },
+      "I worked on selected parts of Phoria Jewellery’s existing Shopify store through a freelance engagement. Phoria was not my direct client. I wrote custom Liquid code for six areas:",
+    highlights: [],
+    list: [
+      "Combo and ring-stack product presentation.",
+      "Letter-charm choices with coordinated product title, image and price changes.",
+      "A sticky product action bar.",
+      "Collection layouts, product cards and banners.",
+      "The “Layer Up” related-products carousel.",
+      "Product-page layouts and details sections.",
     ],
+    note: "This was focused work on an existing store, rather than an end-to-end Phoria build. The feature descriptions explain what visitors can see; the exact implementation for a new store depends on its theme, product data and requirements.",
     stack: ["Shopify", "Liquid"],
     visual: {
       type: "image",
@@ -138,84 +146,61 @@ export const selectedWork: readonly WorkItem[] = [
       height: 900,
       address: new URL(phoriaUrl).host,
       live: true,
-      caption: "Custom Liquid features and redesign contributions through a freelance engagement.",
+      caption: "Custom Liquid features on an existing store, through a freelance engagement.",
     },
-    liveSite: { id: "phoria-jewellery", title: "Phoria Jewellery", href: phoriaUrl },
+    liveSite: {
+      id: "phoria-jewellery",
+      title: "Phoria Jewellery",
+      href: phoriaUrl,
+      label: "View the Phoria Jewellery store",
+    },
   },
 ]
 
 export const workIntro =
-  "An end-to-end store build and a focused contribution to an existing storefront. Here is what I personally delivered on each project."
+  "My two examples show different types of involvement: ownership of a complete store build and delivery of selected features on an existing storefront. The live stores let you inspect the work, while the descriptions below identify my own scope."
 
 export const capabilities: readonly Capability[] = [
   {
     title: "Shopify store development",
-    body: "Build a Shopify website around your products and brand content. My PhoolKalaa project demonstrates end-to-end storefront delivery, from the website as a whole to the pages visitors use to explore the candle collection.",
+    body: "Need a storefront for a new brand or product range? I can develop a Shopify website around your products, content and visual direction. PhoolKalaa is my example of end-to-end delivery for a direct client. We would establish which pages, collections, product information and store settings are part of your brief before work starts.",
     icon: "store",
   },
   {
-    title: "Shopify theme customization",
-    body: "Customize your existing theme with Liquid when its current layouts or sections do not meet the brief. My work includes collection layouts, banners, product cards and product-details sections.",
+    title: "Shopify theme customization and Liquid development",
+    body: "If you already have a Shopify store, a theme change may be enough. I work on theme sections, product and collection layouts, and the way store information appears on the page. Liquid generates storefront markup from Shopify data; styling and interactive behaviour can also involve CSS and JavaScript. The scope starts with the theme and the specific change you want.",
     icon: "theme",
   },
   {
-    title: "Product-page features and combo products",
-    body: "Add the product choices and presentation your customers need. My Phoria work includes ring-stack combinations and letter-charm selection, with product information and imagery responding to the selected option.",
+    title: "Product pages, choices and combo presentation",
+    body: "Products with options need a clear selection experience. My Phoria contributions include ring-stack combinations and letter-charm choices that update the displayed product information. I can discuss similar product-page needs, including imagery, details sections and a persistent product action. Product variants, inventory and cart rules must be reviewed for your store before an implementation is agreed.",
     icon: "product",
   },
   {
-    title: "Shopify storefront redesign",
-    body: "Update selected parts of an existing storefront, such as product-page layouts, collection presentation and related-product browsing. My Phoria contributions also include a sticky product bar that keeps the product action accessible.",
+    title: "Storefront and collection-page redesign",
+    body: "I can update selected storefront areas when the existing presentation no longer fits the brand or products. That may include collection cards and banners, product-page hierarchy, related-product browsing or responsive layouts. We would identify the pages and states to change before treating the work as a redesign.",
     icon: "interface",
   },
 ]
 
+// Freelance first: the project enquiry leads on this page. The brief's freelance paragraph is split between
+// the section intro and the freelance card (each sentence once); the full-time card carries the brief's
+// "Looking for a full-time…" heading.
 export const engagements: readonly Engagement[] = [
-  {
-    id: "full-time",
-    icon: "role",
-    label: "Full-time",
-    title: "Shopify and frontend development for your team",
-    summary:
-      "My experience combines Shopify storefront work, custom Liquid contributions and broader frontend development. Share the role responsibilities and technical scope so we can assess the fit.",
-    share: {
-      heading: "Share the opportunity:",
-      items: [
-        "Responsibilities and expected Shopify scope",
-        "Team, location and working arrangement",
-        "Hiring process and expected start date",
-      ],
-      note: "Review my experience and résumé for the wider engineering context.",
-    },
-    cta: {
-      label: "Discuss a full-time role",
-      href: fullTimeContactHref,
-      analytics: "discuss_full_time_role",
-    },
-    // Owner-approved facts from config/site.ts; they describe full-time availability only.
-    facts: [site.availability, site.openTo],
-    factsLabel: "Availability for full-time roles",
-    links: [
-      { label: "View my experience", shortLabel: "Experience", href: "/experience" },
-      { label: "View my resume", shortLabel: "Resume", href: site.resumeHref, pdf: true, external: true },
-      { label: "Connect on LinkedIn", shortLabel: "LinkedIn", href: site.linkedIn, external: true },
-    ],
-  },
   {
     id: "freelance",
     icon: "project",
     label: "Freelance",
-    title: "A freelance Shopify developer for your project",
-    summary:
-      "Bring a new-store brief or a defined theme, product-feature or redesign request. We can review the existing setup and agree what the work should deliver.",
+    title: "Send your Shopify project brief",
+    summary: "I’ll use your brief to discuss fit, scope and availability.",
     share: {
-      heading: "Share your project:",
+      heading: "Include in your enquiry:",
       items: [
-        "Store URL and current theme, or a new-store brief",
-        "Pages, product features and any supplied designs",
+        "Current store URL or new-store brief",
+        "The change you want",
         "Preferred timeline and budget range",
       ],
-      note: "Scope, delivery timing and availability are agreed after reviewing the request.",
+      note: "Please do not send passwords in the enquiry form.",
     },
     cta: {
       label: "Discuss a Shopify project",
@@ -226,27 +211,60 @@ export const engagements: readonly Engagement[] = [
     factsLabel: "Freelance services",
     links: [],
     footnote:
-      "Work directly with me on the agreed Shopify development scope, from a new storefront to a focused Liquid customization.",
+      "Based in Visakhapatnam, India; open to remote project discussions with clients in India and abroad.",
+  },
+  {
+    id: "full-time",
+    icon: "role",
+    label: "Full-time",
+    title: "Looking for a full-time Shopify or frontend developer?",
+    summary:
+      "I’m also open to suitable full-time roles involving Shopify storefronts and frontend development.",
+    share: {
+      heading: "Share the opportunity:",
+      items: ["Role responsibilities", "Team and location", "Working arrangement"],
+      note: "You can review my experience and résumé for broader engineering context.",
+    },
+    cta: {
+      label: "Discuss a full-time role",
+      href: fullTimeContactHref,
+      analytics: "discuss_full_time_role",
+    },
+    // Owner-approved facts from config/site.ts; they describe full-time availability only.
+    facts: [site.availability, site.openTo],
+    factsLabel: "Availability for full-time roles",
+    links: [
+      // The brief's shorter labels keep the page's existing analytics ids.
+      { label: "View experience", shortLabel: "Experience", href: "/experience", cta: "view_my_experience" },
+      {
+        label: "View résumé",
+        shortLabel: "Résumé",
+        href: site.resumeHref,
+        pdf: true,
+        external: true,
+        cta: "view_my_resume",
+      },
+    ],
   },
 ]
 
 // The proposed collaboration workflow, not a description of undocumented past processes.
 export const approachSteps = [
   {
-    title: "Review the brief",
-    body: "Share the store, theme and relevant product pages, or the requirements for a new website.",
+    title: "Show me the store or brief",
+    body: "Send your store URL and current theme, or describe the store you want to launch. Include the product pages, designs or reference examples that explain the request.",
   },
   {
-    title: "Agree the scope",
-    body: "Define the layouts, product choices, deliverables and review points before development.",
+    title: "Define the deliverables",
+    body: "We identify the pages, product choices, content and review points in scope. If the work needs a paid theme or app, that cost should be identified separately from development.",
   },
   {
     title: "Build and review",
-    body: "Develop the agreed changes in a reviewable theme and check the relevant layouts and states.",
+    body: "For theme changes, the work can be reviewed before an approved release. We check the relevant desktop and mobile layouts and the product states included in the scope.",
   },
   {
-    title: "Check and hand over",
-    body: "Review the work together and document the changes before an approved release.",
+    title: "Handover",
+    body: "We review the agreed changes and document what was changed. Any ongoing work or further requests can then be scoped separately.",
   },
 ] as const
 
@@ -275,106 +293,95 @@ export const shopifyDeveloperContent: HirePageSections = {
   nav: shopifyDeveloperSections,
   work: {
     id: workSectionId,
-    title: "Shopify stores I’ve built and customized",
+    title: "Shopify work you can inspect",
     intro: workIntro,
     items: selectedWork,
   },
   capabilities: {
     label: "Services",
-    title: "Shopify development services for your storefront",
+    title: "Shopify development services",
     intro:
-      "Whether you need a new Shopify website or changes to an existing theme, I can help with storefront development, Liquid customization and product-page features. We agree the scope around your store and requirements.",
-    ctaLabel: "Discuss a Shopify project",
+      "A new store and an existing-theme change require different work. I can review your current setup or a new-store brief, then define the pages, features and handover that the project needs.",
+    ctaLabel: "Discuss your Shopify project",
+    // Longer service descriptions read better two per row.
+    columns: 2,
     items: capabilities,
   },
   engagement: {
-    intro:
-      "Work with me on a defined Shopify project or discuss a full-time role involving storefront development and frontend implementation.",
+    title: "Work directly with a freelance Shopify developer",
+    intro: "You can contact me about a defined store build, theme customization or product feature.",
     items: engagements,
   },
   approach: {
-    label: "Approach",
-    title: "How we can approach your Shopify project",
-    intro:
-      "Start with the store and the change you need. A clear scope helps us choose between a focused customization, a broader redesign and a new storefront.",
-    ctaLabel: "Discuss a Shopify project",
+    label: "Process",
+    title: "How a project starts",
+    ctaLabel: "Send your store brief",
     steps: approachSteps,
   },
   technologies: {
     label: "Tools",
-    title: "Shopify development with Liquid",
-    // Short and quotable: the main search terms plus one natural mention of each group. Every tool is still
-    // crawlable as text in its tile. Liquid generates markup; JavaScript handles storefront interactions.
+    title: "Shopify tools and working scope",
+    // Liquid generates markup; JavaScript handles storefront interactions. Every tool is also a tile below.
     intro:
-      "I build Shopify storefronts with Liquid, HTML, CSS and JavaScript, using JSON templates, the theme editor and Shopify CLI for theme customization. I also handle store setup, from metafields and collections to apps, shipping and SEO settings.",
+      "My Shopify work uses Liquid, HTML, CSS and JavaScript, alongside JSON templates, the theme editor and Shopify CLI. I also work with store setup areas such as collections, metafields, apps, shipping and search settings when they are part of the agreed scope. The PhoolKalaa and Phoria examples above identify the specific work I am attributing to each project.",
     items: technologyStack,
   },
   freelanceContactHref,
+  approachBeforeEngagement: true,
+  recommendation: { afterEngagement: true, eyebrow: "ChefKart team recommendation" },
 }
 
-export const shopifyDeveloperFaqTitle = "Questions about hiring a Shopify developer"
-export const shopifyDeveloperFaqIntro =
-  "Answers about project fit, theme customization, cost and getting started."
+export const shopifyDeveloperFaqTitle = "Questions about hiring me for Shopify work"
 
 // Genuine buying questions in plain text (no FAQPage markup). Availability is stated on the full-time path only.
 export const shopifyDeveloperFaqs: readonly FaqItem[] = [
   {
-    question: "Can I hire you as a freelance Shopify developer?",
+    question: "Can you work on an existing Shopify store?",
     answer:
-      "Yes. I take enquiries for Shopify store development, theme customization and product features. Share your store or brief, timeline and budget range so we can discuss the work and my availability.",
+      "Yes. Theme customization can be a focused change to an existing storefront. Send the store URL, theme name if known, and the page or feature you want changed. We can then decide whether the current theme is suitable or whether a wider redesign needs discussion.",
+    links: [{ label: "Read my guide to Shopify product-page customization", href: productPageGuidePath }],
   },
   {
-    question: "Can you develop a Shopify website end to end?",
+    question: "Can you build a Shopify website from the beginning?",
     answer:
-      "Yes. I developed PhoolKalaa’s Shopify website end to end for a direct client. For your project, we would agree the pages, content, product requirements and delivery responsibilities before starting.",
+      "Yes. I developed PhoolKalaa’s website end to end for a direct client. A new project starts by agreeing the pages, product and brand content, store setup responsibilities, review points and launch scope.",
   },
   {
-    question: "Can you customize my existing Shopify theme, or do I need a new store?",
+    question: "Can you build custom product options or combo features?",
     answer:
-      "I can work on an existing Shopify theme. A specific layout or product-feature request may only need a focused customization. A broader redesign or new build depends on the current setup and your requirements; we would review those before deciding.",
-    // The informational guide on the same decision (theme editor, theme code or an app); 4 December 2026.
-    links: [
-      {
-        label: "Read my guide to customizing a Shopify product page",
-        href: "/blog/customize-shopify-product-page",
-      },
-    ],
+      "I can discuss those requirements. My Phoria work included combo/ring-stack products and letter-charm selection with changing product information. The right approach for another store depends on its variants, inventory rules, theme and cart behaviour.",
   },
   {
-    question: "Can you add combo products or custom product choices?",
+    question: "What does custom Liquid development cover?",
     answer:
-      "Yes, I can discuss that scope. My Phoria work includes combo/ring-stack products and letter-charm selection with coordinated product information, images and price changes. Your store’s product combinations, stock rules and cart behaviour would need to be reviewed before agreeing an implementation.",
+      "Liquid is Shopify’s theme templating language. It helps render product, collection and other store data in theme sections and templates. Some changes also need HTML, CSS or JavaScript for layout and interaction.",
+    links: [{ label: "Shopify theme architecture", href: themeArchitectureUrl }],
   },
   {
-    question: "What is custom Liquid development?",
+    question: "How much will my Shopify project cost?",
     answer:
-      "Liquid is Shopify’s templating language for generating storefront markup from store data. Custom Liquid work can change how sections, product information and collections are presented. Interactive features may also require HTML, CSS and JavaScript as part of the theme implementation.",
+      "A focused theme change and a complete store build have different scopes. Share your store or brief, the required pages or features, your timeline and a budget range. I can then discuss an estimate for the defined work. Shopify subscription, paid theme and app costs are separate where applicable.",
+    links: [{ label: "Shopify website cost guide for India", href: costGuidePath }],
   },
   {
-    question: "How much does it cost to hire you for Shopify development?",
+    question: "How long will it take?",
     answer:
-      "The estimate depends on the existing theme, the pages involved and the complexity of the features. A single product-page change and an end-to-end store build need different scopes. Share the brief and budget range; any required paid theme or app costs should be identified separately.",
+      "The schedule depends on the existing theme, product data, supplied content, feature complexity and review process. We would agree a timeline after defining the deliverables.",
   },
   {
-    question: "How long does Shopify development or theme customization take?",
+    question: "Do you take international projects?",
     answer:
-      "Timing depends on the scope, available content, existing theme and review process. We would agree a delivery schedule after assessing the work, rather than apply the same turnaround to every project.",
+      "I’m based in India and open to discussing remote Shopify projects with clients in other countries. Please share your location and preferred working arrangement along with the project brief.",
   },
   {
-    question: "Are you open to full-time Shopify developer roles?",
+    question: "What should I send in my first message?",
     answer:
-      "Yes. I’m open to roles that fit my Shopify and frontend experience. Review my résumé and experience, then share the responsibilities, location and working arrangement.",
-    links: [{ label: "View my experience", href: "/experience" }],
-  },
-  {
-    question: "What do you need to review my project?",
-    answer:
-      "Send the store URL, theme name if known, the product pages or sections involved, any designs and your preferred timeline and budget range. For a new store, send a brief describing the products and required pages. Please do not send passwords through the enquiry form.",
+      "A store URL or new-store brief, the product pages or features involved, any designs, your preferred timeline and a budget range. Do not send account passwords through the contact form.",
   },
 ]
 
 export const shopifyDeveloperClosing = {
-  title: "Hire a Shopify developer for your next store or theme update",
+  title: "Need a Shopify store or a better product experience?",
   description:
-    "Share your store URL and the changes you need, or send a brief for a new Shopify website. For a full-time opportunity, share the role and team details.",
+    "Tell me what you are building or what is difficult in your current theme. I can review the brief and discuss a clear scope for a new storefront, a Liquid customization or selected product and collection-page changes.",
 } as const

@@ -8,6 +8,9 @@ export type HirePage = {
   // Lower-case role used inside sentences, e.g. "React developer".
   role: string
   href: `/${string}`
+  // Optional page name for the prefilled WhatsApp message when the H1 does not read as one ("your Shopify
+  // developer page", not "your Hire a Shopify Developer for Your Store page").
+  messageName?: string
 }
 
 export const hirePages: readonly HirePage[] = [
@@ -18,7 +21,12 @@ export const hirePages: readonly HirePage[] = [
     href: "/react-native-developer",
   },
   { label: "Frontend Developer for Hire", role: "frontend developer", href: "/frontend-developer" },
-  { label: "Shopify Developer for Hire", role: "Shopify developer", href: "/shopify-developer" },
+  {
+    label: "Hire a Shopify Developer for Your Store",
+    role: "Shopify developer",
+    href: "/shopify-developer",
+    messageName: "Shopify developer",
+  },
   { label: "WordPress Developer for Hire", role: "WordPress developer", href: "/wordpress-developer" },
   // A service page rather than a role page (hence the route), listed with the hire pages.
   {
