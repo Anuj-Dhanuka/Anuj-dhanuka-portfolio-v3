@@ -19,6 +19,13 @@ describe("enquiry URL context", () => {
       enquiryType: "freelance",
       source: "frontend-developer",
     })
+    expect(read("enquiry=freelance&source=website-redesign")).toEqual({
+      enquiryType: "freelance",
+      source: "website-redesign",
+    })
+    // Near-misses of the redesign source are not accepted.
+    expect(read("enquiry=freelance&source=redesign").source).toBe("direct")
+    expect(read("enquiry=freelance&source=website_redesign").source).toBe("direct")
   })
 
   const neutral = { enquiryType: "general", source: "direct" }

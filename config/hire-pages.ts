@@ -39,6 +39,13 @@ export const hirePages: readonly HirePage[] = [
     role: "Figma-to-website developer",
     href: "/figma-to-website",
   },
+  // A third service page (7 December 2026): redesigning a site the visitor already has.
+  {
+    label: "Website Redesign Services for Existing Sites",
+    role: "website redesign developer",
+    href: "/website-redesign",
+    messageName: "website redesign",
+  },
 ]
 
 // The central Hire Me overview. It is not a registry entry (it never lists itself); it is the parent level

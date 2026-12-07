@@ -60,16 +60,17 @@ function ServiceCard({
   )
 }
 
-// Seven services. From lg a twelve-column grid gives four cards in the first row and three wider cards in the
-// second, so no row ends with an empty slot; on tablets (two columns) the seventh card spans both.
+// Eight services (website redesign added 7 December 2026). From lg a twelve-column grid gives two even rows
+// of four, and tablets (two columns) four even rows, so no row ends with an empty slot.
 const expertiseSpans = [
   "lg:col-span-3",
   "lg:col-span-3",
   "lg:col-span-3",
   "lg:col-span-3",
-  "lg:col-span-4",
-  "lg:col-span-4",
-  "sm:col-span-2 lg:col-span-4",
+  "lg:col-span-3",
+  "lg:col-span-3",
+  "lg:col-span-3",
+  "lg:col-span-3",
 ] as const
 
 // All seven service pages, then a direct project enquiry, so a visitor can get in touch without choosing a

@@ -28,6 +28,7 @@ describe("public sitemap", () => {
       "https://anujdhanuka.com/wordpress-developer",
       "https://anujdhanuka.com/landing-page-development",
       "https://anujdhanuka.com/figma-to-website",
+      "https://anujdhanuka.com/website-redesign",
       "https://anujdhanuka.com/blog",
       "https://anujdhanuka.com/blog/react-interview-questions-coding-challenges",
       "https://anujdhanuka.com/blog/shopify-website-cost-india",

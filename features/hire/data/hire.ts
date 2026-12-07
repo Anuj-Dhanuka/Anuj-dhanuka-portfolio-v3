@@ -123,6 +123,12 @@ export const serviceSummaries = {
     linkLabel: "Explore Figma-to-website development",
     icon: "typography",
   },
+  "/website-redesign": {
+    title: "Website redesign",
+    body: "Improve a website you already have. I review the current pages, agree a design direction and implement selected pages or a wider redesign in Shopify, WordPress with Elementor or a React frontend.",
+    linkLabel: "Explore website redesign",
+    icon: "theme",
+  },
 } as const satisfies Record<string, ServiceSummary>
 
 export type ServiceRoute = keyof typeof serviceSummaries
@@ -147,6 +153,7 @@ export const expertiseRoutes = [
 export const projectServiceRoutes = [
   "/landing-page-development",
   "/figma-to-website",
+  "/website-redesign",
 ] as const satisfies readonly ServiceRoute[]
 
 // One Expertise section with all seven pages (the brief's separate Project services section was merged

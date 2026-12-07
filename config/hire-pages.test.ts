@@ -13,6 +13,7 @@ import { shopifyDeveloperHero } from "@/features/shopify-developer/data/shopify-
 import { hirePage } from "@/features/hire/data/hire"
 import { hireNavItems } from "@/features/hire/hire-nav"
 import { hirePageJsonLd } from "@/features/hire-pages/seo"
+import { websiteRedesignHero } from "@/features/website-redesign/data/website-redesign"
 import { wordpressDeveloperHero } from "@/features/wordpress-developer/data/wordpress-developer"
 
 // The H1 of each published hire page, keyed by route.
@@ -24,6 +25,7 @@ const headings: Record<string, string> = {
   "/wordpress-developer": `${wordpressDeveloperHero.title} ${wordpressDeveloperHero.titleAccent}`,
   "/landing-page-development": `${landingPageDevelopmentHero.title} ${landingPageDevelopmentHero.titleAccent}`,
   "/figma-to-website": `${figmaToWebsiteHero.title} ${figmaToWebsiteHero.titleAccent}`,
+  "/website-redesign": `${websiteRedesignHero.title} ${websiteRedesignHero.titleAccent}`,
 }
 
 describe("hire pages", () => {

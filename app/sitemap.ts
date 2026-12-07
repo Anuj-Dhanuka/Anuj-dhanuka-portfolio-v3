@@ -9,6 +9,7 @@ import { reactNativeDeveloperPage } from "@/features/react-native-developer/data
 import { shopifyDeveloperPage } from "@/features/shopify-developer/data/shopify-developer"
 import { hirePage } from "@/features/hire/data/hire"
 import { figmaToWebsitePage } from "@/features/figma-to-website/data/figma-to-website"
+import { websiteRedesignPage } from "@/features/website-redesign/data/website-redesign"
 import { landingPageDevelopmentPage } from "@/features/landing-page-development/data/landing-page-development"
 import { wordpressDeveloperPage } from "@/features/wordpress-developer/data/wordpress-developer"
 import { caseStudyProjects, projectPath } from "@/features/projects/project-details"
@@ -50,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Shopify developer page. Article entries use each post's own lastModified. December 6 adds the Shopify
   // website cost guide (same date rule); December 7 adds the React interview guide and moves the listing's date; at the owner's request every
   // other page except the two Shopify articles (unchanged content) also moves to this date.
+  // The website redesign service page (implemented 7 December 2026, same date rule) uses its own date.
   return [
     { url: site.homeUrl, lastModified: "2026-12-07" },
     { url: `${site.url}/about`, lastModified: "2026-12-07" },
@@ -75,6 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: landingPageDevelopmentPage.lastModified,
     },
     { url: `${site.url}${figmaToWebsitePage.path}`, lastModified: figmaToWebsitePage.lastModified },
+    { url: `${site.url}${websiteRedesignPage.path}`, lastModified: websiteRedesignPage.lastModified },
     { url: `${site.url}${blogIndex.path}`, lastModified: blogIndex.lastModified },
     ...blogPosts.map((post) => ({
       url: `${site.url}${blogPostPath(post)}`,
