@@ -52,6 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // website cost guide (same date rule); December 7 adds the React interview guide and moves the listing's date; at the owner's request every
   // other page except the two Shopify articles (unchanged content) also moves to this date.
   // The website redesign service page (implemented 7 December 2026, same date rule) uses its own date.
+  // The website development cost guide (7 December 2026) is listed from posts.ts like the other articles.
   return [
     { url: site.homeUrl, lastModified: "2026-12-07" },
     { url: `${site.url}/about`, lastModified: "2026-12-07" },

@@ -396,6 +396,7 @@ export const frontendDeveloperFaqs: readonly FaqItem[] = [
     question: "How much does frontend development cost?",
     answer:
       "The estimate depends on the pages, design complexity, interactions, integrations, existing code or platform, and testing involved. Pricing can be discussed after reviewing the requirements and deliverables.",
+    links: [{ label: "Website development cost guide", href: "/blog/website-development-cost-india" }],
   },
   {
     question: "Do you also develop mobile applications?",
