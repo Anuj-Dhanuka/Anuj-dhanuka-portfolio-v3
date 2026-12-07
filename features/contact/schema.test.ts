@@ -72,6 +72,11 @@ describe("contactFormSchema", () => {
       contactFormSchema.parse({ ...validSubmission, enquiryType: "freelance", source: "frontend-developer" }),
     ).toMatchObject({ enquiryType: "freelance", source: "frontend-developer" })
     expect(contactFormSchema.safeParse({ ...validSubmission, source: "frontend" }).success).toBe(false)
+    // The website redesign service page (server validation uses the same allowlist as the URL reader).
+    expect(
+      contactFormSchema.parse({ ...validSubmission, enquiryType: "freelance", source: "website-redesign" }),
+    ).toMatchObject({ enquiryType: "freelance", source: "website-redesign" })
+    expect(contactFormSchema.safeParse({ ...validSubmission, source: "redesign" }).success).toBe(false)
     expect(
       contactFormSchema.parse({ ...validSubmission, enquiryType: "freelance", source: "shopify-developer" }),
     ).toMatchObject({ enquiryType: "freelance", source: "shopify-developer" })

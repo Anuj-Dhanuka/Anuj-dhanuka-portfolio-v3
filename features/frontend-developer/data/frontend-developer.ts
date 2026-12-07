@@ -369,6 +369,7 @@ export const frontendDeveloperFaqs: readonly FaqItem[] = [
     question: "Can you improve an existing website?",
     answer:
       "Yes. We can discuss layout issues, mobile presentation, page structure and defined frontend features. I would first review the website and relevant code or platform access to understand what needs changing.",
+    links: [{ label: "Explore website redesign services", href: "/website-redesign" }],
   },
   {
     question: "Do you work with React and WordPress?",

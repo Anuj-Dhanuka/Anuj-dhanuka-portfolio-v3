@@ -28,6 +28,7 @@ export function HireHero({
   fullTimeHref,
   freelanceHref,
   primary = "full-time",
+  secondaryLink,
 }: {
   // Breadcrumb source: the page's own name, after Hire Me for the specialist pages (same trail as the JSON-LD).
   page: Pick<HirePageMeta, "path" | "breadcrumb">
@@ -37,14 +38,18 @@ export function HireHero({
   // Which enquiry leads (first and solid). Role pages keep the full-time default; a service page leads with
   // the project enquiry. Each button keeps its own destination and analytics identity either way.
   primary?: HireEnquiryType
+  // Optional in-page link in place of the second enquiry button (a service page with no full-time path,
+  // e.g. /website-redesign's "See relevant work").
+  secondaryLink?: { label: string; href: `#${string}` }
 }) {
-  const buttons = hireEnquiryActions({
+  const enquiryButtons = hireEnquiryActions({
     fullTimeHref,
     freelanceHref,
     fullTimeLabel: hero.fullTimeLabel,
     freelanceLabel: hero.freelanceLabel,
     primary,
   })
+  const buttons = secondaryLink ? enquiryButtons.slice(0, 1) : enquiryButtons
 
   return (
     <header
@@ -82,6 +87,19 @@ export function HireHero({
                   {button.label}
                 </LinkButton>
               ))}
+              {secondaryLink && (
+                // LinkButton renders a plain anchor for a #hash and names the click from its text, like the
+                // site's other section-jump buttons.
+                <LinkButton
+                  href={secondaryLink.href}
+                  variant="outlineInverse"
+                  data-cta-section="hero"
+                  className="min-h-12 w-full px-6 py-3 text-base sm:w-auto"
+                  icon={<ArrowDown className="h-4 w-4" />}
+                >
+                  {secondaryLink.label}
+                </LinkButton>
+              )}
             </div>
 
             <ul

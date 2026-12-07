@@ -31,18 +31,24 @@ describe("hire page enquiry actions", () => {
     ])
   })
 
-  it("is changed only by the two service routes; role pages keep the default order", () => {
+  it("is changed only by the service routes and the Shopify page; other role pages keep the default order", () => {
     const appDir = join(process.cwd(), "app")
     const leadsWithProject = hirePages
       .map((page) => page.href)
       .filter((href) => {
         const source = readFileSync(join(appDir, href.slice(1), "page.tsx"), "utf8")
-        return /primary=\{/.test(source)
+        return /primary=(?:\{|"freelance")/.test(source)
       })
-    expect(leadsWithProject).toEqual(["/landing-page-development", "/figma-to-website"])
+    // /shopify-developer leads with the project enquiry since its revised brief (7 December 2026).
+    expect(leadsWithProject).toEqual([
+      "/shopify-developer",
+      "/landing-page-development",
+      "/figma-to-website",
+      "/website-redesign",
+    ])
     // Every hire route is listed, so none is skipped by this check.
     const routes = readdirSync(appDir).filter((name) =>
-      /-developer$|^landing-page-development$|^figma-to-website$/.test(name),
+      /-developer$|^landing-page-development$|^figma-to-website$|^website-redesign$/.test(name),
     )
     expect(routes.sort()).toEqual(hirePages.map((page) => page.href.slice(1)).sort())
   })

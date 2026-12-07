@@ -26,7 +26,7 @@ describe("Hire Me overview", () => {
     }
   })
 
-  it("lists five specialisations, then the two project services, with one descriptive link each", () => {
+  it("lists five specialisations, then the three project services, with one descriptive link each", () => {
     expect(page.expertise.items.map((item) => item.title)).toEqual([
       "React development",
       "React Native development",
@@ -35,6 +35,7 @@ describe("Hire Me overview", () => {
       "WordPress development",
       "Landing-page development",
       "Figma-to-website development",
+      "Website redesign",
     ])
     for (const item of page.expertise.items) {
       expect(item.linkLabel.toLowerCase()).toBe(`explore ${item.title.toLowerCase()}`)

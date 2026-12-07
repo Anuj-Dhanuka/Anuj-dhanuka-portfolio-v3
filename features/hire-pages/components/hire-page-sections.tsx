@@ -360,7 +360,7 @@ function FeaturedWork({ item, index }: { item: WorkItem; index: number }) {
               item.primaryLink && (
                 <LinkButton
                   href={item.primaryLink.href}
-                  data-cta={ctaSlug(item.primaryLink.label)}
+                  data-cta={item.primaryLink.cta ?? ctaSlug(item.primaryLink.label)}
                   className="w-full sm:w-auto"
                   icon={<ArrowUpRight className="h-4 w-4" />}
                 >
@@ -368,6 +368,7 @@ function FeaturedWork({ item, index }: { item: WorkItem; index: number }) {
                 </LinkButton>
               )
             )}
+            {item.secondaryLink && <TextLink link={item.secondaryLink} />}
           </div>
         </div>
       </div>
@@ -375,7 +376,7 @@ function FeaturedWork({ item, index }: { item: WorkItem; index: number }) {
   )
 }
 
-function SelectedWork({ work }: { work: HirePageSections["work"] }) {
+export function SelectedWork({ work }: { work: HirePageSections["work"] }) {
   return (
     <section
       id={work.id}
@@ -423,7 +424,7 @@ function LinkedText({ body, link }: { body: string; link: NonNullable<Capability
 // Homepage skills-section layout: a centred header (pill, heading, rule, description), four numbered lift
 // cards in the "What I Bring" card style, then one centred text link. No scroll-triggered entrance, so the
 // copy is visible without waiting for an animation.
-function Capabilities({
+export function Capabilities({
   capabilities,
   freelanceContactHref,
 }: {
@@ -511,7 +512,8 @@ function ActionRow({
 }: {
   links: OptionComparison["links"]
   href: string
-  label: string
+  // Omitted, the row has only the related-page links (no project enquiry).
+  label?: string
   shortLabel?: string
   section: string
 }) {
@@ -535,18 +537,20 @@ function ActionRow({
           </LinkButton>
         </li>
       ))}
-      <li>
-        <LinkButton
-          href={href}
-          variant="line"
-          data-cta="discuss_freelance_project"
-          data-cta-section={section}
-          className="whitespace-nowrap"
-          icon={<ArrowUpRight className="h-4 w-4" />}
-        >
-          <ResponsiveLabel label={label} shortLabel={shortLabel} />
-        </LinkButton>
-      </li>
+      {label && (
+        <li>
+          <LinkButton
+            href={href}
+            variant="line"
+            data-cta="discuss_freelance_project"
+            data-cta-section={section}
+            className="whitespace-nowrap"
+            icon={<ArrowUpRight className="h-4 w-4" />}
+          >
+            <ResponsiveLabel label={label} shortLabel={shortLabel} />
+          </LinkButton>
+        </li>
+      )}
     </ul>
   )
 }
@@ -681,7 +685,7 @@ function Comparison({ comparison }: { comparison: OptionComparison }) {
 // once in a full-width homepage card (three divided columns from lg, stacked with dividers on phones, each
 // opening with its brand mark), the closing sentence, then the row of related-page links and the project
 // enquiry. A light brand tint and top border separate it from Services; the option names are h3s.
-function ChoicesSection({
+export function ChoicesSection({
   choices,
   freelanceContactHref,
   ctaLabel,
@@ -689,7 +693,8 @@ function ChoicesSection({
 }: {
   choices: PlatformChoices
   freelanceContactHref: string
-  ctaLabel: string
+  // Omitted, the closing row shows only the related-page links.
+  ctaLabel?: string
   ctaShortLabel?: string
 }) {
   return (

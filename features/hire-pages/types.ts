@@ -147,6 +147,9 @@ export type WorkItem = {
     | "Direct-client project"
     | "Freelance contribution"
     | "Freelance contribution to an existing store"
+    | "Existing-store freelance contribution; not a direct-client relationship"
+    | "Independent family-business website; new build, not a redesign"
+    | "Independent frontend demo; new build, not a client redesign"
   // In-page target for hero facts (rendered as the article id, e.g. "phoolkalaa-work").
   anchor?: string
   // Role and dates where they add information; omitted when the summary already says it.
@@ -163,6 +166,8 @@ export type WorkItem = {
   // Employer work links to its case study. A published project reuses the site-wide project buttons
   // (live project, case study, GitHub repo) so it matches the Projects page.
   primaryLink?: EngagementLink
+  // Optional second action beside the main one, as a line link (e.g. the live store after an internal link).
+  secondaryLink?: EngagementLink
   project?: Project
   // A live site that has no project record or case study (client storefronts): one tracked "View Live
   // Project" button reporting project_viewed with this id.
@@ -248,7 +253,7 @@ export type HirePageSections = {
   work: {
     id: string
     title: string
-    intro: string
+    intro?: string
     items: readonly WorkItem[]
     // Optional closing sentence under the projects, e.g. a link to related professional work.
     note?: InlineLinkText
@@ -259,7 +264,7 @@ export type HirePageSections = {
     id?: string
     label?: string
     title: string
-    intro: string
+    intro?: string
     ctaLabel: string
     // Shorter phone text for the line button (used when it shares a row with the comparison links).
     ctaShortLabel?: string

@@ -18,6 +18,7 @@ export const enquirySources = [
   "wordpress-developer",
   "landing-page-development",
   "figma-to-website",
+  "website-redesign",
   // The central Hire Me overview.
   "hire",
   // The ChefKart experience case study (its after-case-studies link and closing button).

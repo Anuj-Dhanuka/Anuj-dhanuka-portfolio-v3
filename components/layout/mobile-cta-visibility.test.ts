@@ -95,6 +95,9 @@ describe("hire-page WhatsApp message", () => {
     expect(message("/shopify-developer")).toBe(
       "Hi Anuj, I found your Shopify developer page and would like to discuss working with you.",
     )
+    expect(message("/website-redesign")).toBe(
+      "Hi Anuj, I found your website redesign page and would like to discuss working with you.",
+    )
     expect(message("/hire")).toBe(
       "Hi Anuj, I found your Hire Me page and would like to discuss working with you.",
     )

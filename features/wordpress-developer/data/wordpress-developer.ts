@@ -348,6 +348,7 @@ export const wordpressDeveloperFaqs: readonly FaqItem[] = [
     question: "Can you redesign my existing WordPress website?",
     answer:
       "I can help with page structure, visual styling, Elementor layouts and mobile presentation. I would first review your existing theme, builder and required features before confirming the scope. A migration, custom backend feature or major integration needs its own assessment.",
+    links: [{ label: "Explore website redesign services", href: "/website-redesign" }],
   },
   {
     question: "Do you use a theme or build everything from scratch?",
