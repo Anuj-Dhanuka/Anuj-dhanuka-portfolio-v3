@@ -23,11 +23,11 @@ export function BlogIndexHero() {
               Blog
             </p>
             <h1 className="type-hero mt-5 max-w-3xl text-white">
-              React, frontend and Shopify <span className="hero-gradient-text">guides</span>
+              Insights on building <span className="hero-gradient-text">digital products</span>
             </h1>
             <p className="type-lead mt-6 max-w-2xl copy-inverse-body">
-              Practical guides to building React interfaces, preparing for frontend interviews and planning
-              Shopify stores, written from my development work and linked to their sources.
+              Practical guides and firsthand notes on building digital products, from code and design to costs
+              and business decisions.
             </p>
           </div>
           <div className="hidden lg:block">

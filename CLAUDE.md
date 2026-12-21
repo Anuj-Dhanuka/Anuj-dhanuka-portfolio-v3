@@ -21,14 +21,14 @@ Next.js 16 portfolio using the **App Router**. The homepage remains a composed l
 
 - **`app/page.tsx`** — assembles the homepage sections in order
 - **`app/api/contact/route.ts`** — single POST endpoint; sends email via **Resend** (`RESEND_API_KEY` env var required)
-- **`app/layout.tsx`** — root layout with SEO metadata, theme provider, shared system font stack, and Open Graph/Twitter card tags
+- **`app/layout.tsx`** — root layout with SEO metadata, shared system font stack, and Open Graph/Twitter card tags
 - **`features/`** — domain components and data for home, About, Experience, Skills, Projects and Contact
 - **`components/ui/`** — shared Radix UI + CVA primitives; treat these as a design system and avoid modifying them for one-off page styling
 
 ### Styling
 
 - Tailwind CSS v4 (via `@tailwindcss/postcss`); config in `tailwind.config.ts`
-- Dark mode uses the `class` strategy via `next-themes`
+- Light and dark modes follow the device preference through CSS `prefers-color-scheme`; shared theme values live in `styles/tokens.css`.
 - Custom color palettes: `brand`, `accent1`, `accent2`, `neutral`, `success`
 - Use `clsx` + `tailwind-merge` (re-exported as `cn` from `lib/utils.ts`) for conditional class names
 - Custom screen sizes: `xs` (480px) through `2xl` (1400px)
