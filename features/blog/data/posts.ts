@@ -144,11 +144,11 @@ export const blogPosts: readonly BlogPost[] = [
 
 export const blogIndex = {
   path: "/blog",
-  title: "Blog: React, Frontend and Shopify Development Guides | Anuj Dhanuka",
+  title: "Software Development & Digital Business Blog | Anuj Dhanuka",
   description:
-    "Practical guides by Anuj Dhanuka on React, frontend and Shopify development, from React interview questions and website development costs to customizing and budgeting a Shopify store.",
-  // Changes when a post is added to or removed from the listing.
-  lastModified: "2026-12-07",
+    "Practical guides and firsthand notes on building digital products, covering code, design, costs and business decisions.",
+  // Changes when the index content or published post listing changes.
+  lastModified: "2026-12-21",
   quickContact: {
     prompt: "Got a development question? Ask me, it’s free.",
     whatsappMessage: "Hi Anuj, I found your blog and have a question about my project.",

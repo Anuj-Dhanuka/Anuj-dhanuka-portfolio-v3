@@ -6,6 +6,7 @@ Source for [anujdhanuka.com](https://anujdhanuka.com), a Next.js 16 portfolio fo
 
 - Next.js App Router, React 19 and strict TypeScript
 - Tailwind CSS with shared design and typography tokens
+- Light and dark themes that follow the device's color scheme automatically
 - Framer Motion with user reduced-motion preferences
 - Zod validation and Resend email delivery
 - Vitest, ESLint and Prettier

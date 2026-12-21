@@ -62,19 +62,12 @@ const BackToTop = dynamic(() =>
 
 export default function Home() {
   return (
-    <div
-      className="min-h-screen bg-white dark:bg-gray-950 overflow-hidden"
-      style={{ backgroundColor: "#ffffff", backgroundImage: "none" }}
-    >
+    <div className="min-h-screen bg-white dark:bg-gray-950 overflow-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replace(/</g, "\\u003c") }}
       />
-      <main
-        id="main-content"
-        className="overflow-hidden bg-white dark:bg-gray-950"
-        style={{ backgroundColor: "#ffffff", backgroundImage: "none" }}
-      >
+      <main id="main-content" className="overflow-hidden bg-white dark:bg-gray-950">
         <SectionWrapper>
           <Hero />
         </SectionWrapper>

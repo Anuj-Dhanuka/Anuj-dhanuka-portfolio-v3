@@ -76,6 +76,8 @@ To change the font, update `--font-body` in `styles/tokens.css`. The current sys
 
 All shared palettes and semantic light/dark values are in `styles/tokens.css`. Tailwind v4's `@theme` connects palette tokens to utilities, including opacity modifiers. Existing purple/pink colors and the distinct brand/accent palettes are retained to avoid changing the visual identity during this refactor. The legacy Tailwind config holds layout and plugin settings, not a second copy of the custom palette.
 
+Theme selection follows the device's `prefers-color-scheme` setting. Tailwind's `dark:` utilities and the semantic color tokens use the same media query, so a change to the device setting applies immediately without client state or a stored override. Keep page surfaces and text in the appropriate semantic roles; use explicit `dark:` variants for intentional brand accents and illustrations.
+
 Use semantic text roles for prose and headings. Use palette utilities for intentional accents. Page artwork, company logo colors and generated Open Graph images are special cases; `next/og` runs outside the document CSS and does not inherit these browser tokens.
 
 ## SEO and new pages

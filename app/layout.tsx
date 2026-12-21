@@ -10,7 +10,6 @@ import { projectNavItems } from "@/features/projects/project-nav"
 import { hireNavItems } from "@/features/hire/hire-nav"
 import { Footer } from "@/components/layout/footer"
 import { RouteScrollReset } from "@/components/layout/route-scroll-reset"
-import { ThemeProvider } from "@/components/theme-provider"
 import { CtaClickTracker } from "@/components/analytics/cta-click-tracker"
 import { NavigationAnalytics } from "@/components/analytics/navigation-analytics"
 import { analytics } from "@/config/analytics"
@@ -100,13 +99,16 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#7c3aed" },
+    { media: "(prefers-color-scheme: dark)", color: "#2e1065" },
+  ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={site.locale} suppressHydrationWarning data-scroll-behavior="smooth" className="scroll-smooth">
+    <html lang={site.locale} data-scroll-behavior="smooth" className="scroll-smooth">
       <head>
-        <meta name="theme-color" content="#7c3aed" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -125,13 +127,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-          <RouteScrollReset />
-          <Navbar projects={projectNavItems} experience={experienceNavItems} hire={hireNavItems} />
-          {children}
-          <Footer />
-          <MobileCtaBar />
-        </ThemeProvider>
+        <RouteScrollReset />
+        <Navbar projects={projectNavItems} experience={experienceNavItems} hire={hireNavItems} />
+        {children}
+        <Footer />
+        <MobileCtaBar />
         {process.env.NODE_ENV === "production" && analytics.googleMeasurementId && (
           <>
             <Script
